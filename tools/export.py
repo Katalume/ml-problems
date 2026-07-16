@@ -76,7 +76,9 @@ def build_problem(folder):
 
 def main():
     folders = sorted(p for p in PROBLEMS_DIR.iterdir() if p.is_dir())
-    bundle = {"problems": [build_problem(f) for f in folders]}
+    # archiveMissing makes the repo authoritative: pipeline-managed problems
+    # removed from the repo are archived on sync (seeded problems untouched).
+    bundle = {"problems": [build_problem(f) for f in folders], "archiveMissing": True}
     out = ROOT / "build" / "problems.json"
     out.parent.mkdir(exist_ok=True)
     out.write_text(json.dumps(bundle, indent=1), encoding="utf-8")

@@ -46,15 +46,34 @@ SAFE_MODULES = {
     "bisect", "collections", "decimal", "fractions", "functools", "heapq",
     "itertools", "json", "math", "random", "re", "statistics", "string",
 }
-IMPORT_RE = re.compile(r"^\s*(?:import|from)\s+([A-Za-z_][A-Za-z0-9_]*)", re.M)
+
 MAX_IO_BYTES = 1_048_576
 
 # Runs a solution the same way the browser harness does and prints the
 # canonical JSON of the result (floats rounded to 8, like the runner).
 HARNESS = r'''
-import json, math, sys
+import builtins, json, math, sys
+
+_safe_modules = {
+    "bisect", "collections", "decimal", "fractions", "functools", "heapq",
+    "itertools", "json", "math", "random", "re", "statistics", "string",
+}
+_original_import = builtins.__import__
+
+def _safe_import(name, globals=None, locals=None, fromlist=(), level=0):
+    root = name.split(".", 1)[0]
+    if level != 0 or root not in _safe_modules:
+        raise ImportError(f"Module '{root}' is not available in the practice sandbox")
+    return _original_import(name, globals, locals, fromlist, level)
+
+_safe_builtins = dict(vars(builtins))
+for _name in ("breakpoint", "compile", "eval", "exec", "exit", "help",
+              "input", "open", "quit"):
+    _safe_builtins.pop(_name, None)
+_safe_builtins["__import__"] = _safe_import
+
 src = open(sys.argv[1], encoding="utf-8").read()
-ns = {"__name__": "katalume_solution"}
+ns = {"__builtins__": _safe_builtins, "__name__": "katalume_solution"}
 exec(compile(src, "solution.py", "exec"), ns, ns)
 solve = ns.get("solve")
 if not callable(solve):
@@ -121,15 +140,35 @@ def parse_meta(path):
 
 
 def lint_contract(code, label, errors):
-    """Enforce the browser sandbox contract on a source file."""
-    for root in IMPORT_RE.findall(code):
-        if root not in SAFE_MODULES:
-            errors.append(f"{label}: imports '{root}' which the runner sandbox blocks")
-    if "def solve(" not in code:
+    """Enforce the browser sandbox contract on a source file (AST-based, so
+    multi-imports like `import json, sys` and aliased forms are all caught)."""
+    import ast
+    try:
+        tree = ast.parse(code)
+    except SyntaxError as exc:
+        errors.append(f"{label}: syntax error: {exc}")
+        return
+    has_solve = False
+    for node in ast.walk(tree):
+        if isinstance(node, ast.Import):
+            for alias in node.names:
+                root = alias.name.split(".", 1)[0]
+                if root not in SAFE_MODULES:
+                    errors.append(f"{label}: imports '{root}' which the runner sandbox blocks")
+        elif isinstance(node, ast.ImportFrom):
+            if node.level != 0:
+                errors.append(f"{label}: relative imports are blocked by the sandbox")
+            else:
+                root = (node.module or "").split(".", 1)[0]
+                if root not in SAFE_MODULES:
+                    errors.append(f"{label}: imports '{root}' which the runner sandbox blocks")
+        elif isinstance(node, ast.FunctionDef) and node.name == "solve":
+            has_solve = True
+        elif isinstance(node, ast.Call) and isinstance(node.func, ast.Name) \
+                and node.func.id in ("print", "input", "open", "eval", "exec", "compile"):
+            errors.append(f"{label}: calls {node.func.id}() which the sandbox removes")
+    if not has_solve:
         errors.append(f"{label}: must define solve(payload)")
-    for banned in ("sys.stdin", "sys.stdout", "input(", "print("):
-        if banned in code:
-            errors.append(f"{label}: uses {banned} — return the answer from solve() instead")
 
 
 def validate_problem(folder, harness_path, seen_slugs, errors):
