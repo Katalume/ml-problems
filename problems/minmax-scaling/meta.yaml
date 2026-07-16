@@ -1,0 +1,15 @@
+title: Min-Max Feature Scaling
+difficulty: Easy
+category: Data Preprocessing
+tags: [preprocessing, feature-engineering]
+time_limit: 2
+memory_limit: 128000
+constraints:
+  - 1 <= rows, cols <= 500
+editorial_summary: For each column map x to (x - min) / (max - min), sending constant columns to 0.0, and round to 4 decimals.
+editorial_approach: One pass per column to find min and max, one pass to transform. The classic trap is the constant column, where max == min would divide by zero - the contract maps those to 0.0.
+time_complexity: O(rows * cols)
+space_complexity: O(rows * cols)
+pitfalls:
+  - Dividing by zero on constant columns
+  - Scaling rows instead of columns

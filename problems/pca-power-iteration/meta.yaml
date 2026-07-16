@@ -1,0 +1,18 @@
+title: First Principal Component via Power Iteration
+difficulty: Hard
+category: Unsupervised Learning
+tags: [pca, linear-algebra, dimensionality-reduction]
+time_limit: 5
+memory_limit: 256000
+constraints:
+  - 2 <= samples <= 300, 2 <= features <= 10
+  - the leading eigenvalue is strictly dominant in all testcases
+editorial_summary: Center the data, form the population covariance matrix, extract its dominant eigenvector with 300 power-iteration steps from a fixed start, and fix the sign deterministically.
+editorial_approach: Power iteration repeatedly multiplies a vector by the covariance matrix and renormalizes; it converges to the dominant eigenvector when the top eigenvalue is separated. Start from the fixed vector [1, 1, ..., 1]/sqrt(d) so every submission follows the same trajectory. The eigenvalue is the Rayleigh quotient v.T C v. Finally apply the sign convention - the component whose absolute value is largest must be positive (ties by lower index) - and round.
+time_complexity: O(n * d^2 + iters * d^2)
+space_complexity: O(d^2)
+pitfalls:
+  - Forgetting to center the columns before the covariance
+  - Sample covariance (n-1) instead of population (n)
+  - Skipping the sign convention, which flips answers randomly
+  - Normalizing with an unstable norm ordering (sum in index order)

@@ -1,0 +1,16 @@
+title: Linear Regression via Gradient Descent
+difficulty: Medium
+category: Supervised Learning
+tags: [regression, optimization, numpy]
+time_limit: 3
+memory_limit: 128000
+constraints:
+  - 2 <= len(X) == len(y) <= 500
+  - 0 < lr <= 0.5, 1 <= epochs <= 20000
+editorial_summary: Fit y = w*x + b by full-batch gradient descent on mean squared error, starting from w = b = 0, and report the fitted parameters.
+editorial_approach: Each epoch compute the residuals r_i = (w*x_i + b) - y_i, then the gradients dw = 2/n * sum(r_i * x_i) and db = 2/n * sum(r_i), and step both parameters by lr. The math is a dozen lines - the challenge is getting the 2/n factors and update order exactly right so the trajectory is reproducible.
+time_complexity: O(epochs * n)
+space_complexity: O(1)
+pitfalls:
+  - Updating w before computing db with the OLD parameters
+  - Dropping the factor 2 or the 1/n normalization from the MSE gradient

@@ -1,0 +1,17 @@
+title: Best Decision Stump Split by Gini Impurity
+difficulty: Medium
+category: Supervised Learning
+tags: [decision-trees, gini, feature-engineering]
+time_limit: 3
+memory_limit: 128000
+constraints:
+  - 2 <= len(values) == len(labels) <= 5000
+  - at least two distinct feature values
+editorial_summary: Evaluate every midpoint between consecutive distinct sorted values, score the weighted Gini impurity of the two sides, and return the lowest-impurity threshold.
+editorial_approach: Sort (value, label) pairs once, then sweep left to right maintaining class counts on each side so every candidate threshold is scored in O(k). The weighted impurity is (n_left/n)*gini_left + (n_right/n)*gini_right. Ties on impurity resolve to the smallest threshold. A left-to-right sweep makes it O(n log n) overall.
+time_complexity: O(n log n)
+space_complexity: O(n)
+pitfalls:
+  - Scoring thresholds at data points instead of midpoints between distinct values
+  - Recomputing counts from scratch per threshold (O(n^2) timeouts on 5000 points)
+  - Floating-point tie handling - round only the final answer

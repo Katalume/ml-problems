@@ -1,0 +1,16 @@
+title: KNN Classifier on Iris
+difficulty: Easy
+category: Supervised Learning
+tags: [knn, classification, scikit-learn]
+time_limit: 2
+memory_limit: 128000
+constraints:
+  - 1 <= k <= len(X_train) <= 200
+  - 2 <= len(features) <= 8
+editorial_summary: Compute Euclidean distances to every training point, take the k nearest, and return the majority label with deterministic tie-breaking.
+editorial_approach: For each test point, build a list of (distance, index) pairs, sort it (Python's sort is stable, so equal distances resolve by training order), slice the first k, count the labels, and pick the most frequent label - preferring the smallest label on ties. No libraries needed beyond math.
+time_complexity: O(m * n log n)
+space_complexity: O(n)
+pitfalls:
+  - Forgetting the deterministic tie-break (smallest label wins)
+  - Comparing squared distances against k-nearest selected by true distance is fine, but mixing the two is not

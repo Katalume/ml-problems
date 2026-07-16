@@ -1,0 +1,17 @@
+title: TF-IDF Document Ranking
+difficulty: Hard
+category: NLP
+tags: [nlp, tfidf, information-retrieval]
+time_limit: 5
+memory_limit: 256000
+constraints:
+  - 1 <= len(docs) <= 200, each document <= 2000 characters
+  - query <= 200 characters
+editorial_summary: Build smoothed tf-idf vectors for every document, embed the query in the same space, and rank documents by cosine similarity with deterministic tie-breaking.
+editorial_approach: Tokenize by lowercasing and splitting on every non-alphanumeric character. Term frequency is the raw count; idf uses the smoothed formula ln((1+N)/(1+df)) + 1 computed from the documents only. L2-normalize each vector; the query reuses the document idf table (unknown query terms contribute nothing). Cosine similarity of normalized vectors is a plain dot product. Sort by (-similarity rounded to 6 decimals, index) so equal scores keep document order.
+time_complexity: O(total_tokens + N log N)
+space_complexity: O(vocabulary)
+pitfalls:
+  - Computing idf over documents + query instead of documents only
+  - Unstable ordering when similarities tie (round to 6 decimals first)
+  - Forgetting that repeated query terms multiply, not dedupe

@@ -1,0 +1,19 @@
+name: Validate catalog
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Validate every problem against its reference solution
+        run: python3 tools/validate.py
+      - name: Build the import bundle
+        run: python3 tools/export.py

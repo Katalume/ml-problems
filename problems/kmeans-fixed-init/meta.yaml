@@ -1,0 +1,17 @@
+title: K-Means with Fixed Initial Centroids
+difficulty: Medium
+category: Unsupervised Learning
+tags: [clustering, kmeans, unsupervised]
+time_limit: 4
+memory_limit: 128000
+constraints:
+  - k <= samples <= 400, 1 <= features <= 6
+  - 1 <= iterations <= 100
+editorial_summary: Run Lloyd's algorithm for a fixed number of iterations from the given initial centroids, with deterministic tie-breaking and empty-cluster handling.
+editorial_approach: Each iteration has two phases - assign every point to the nearest centroid (ties go to the lowest centroid index), then move each centroid to the mean of its assigned points, keeping centroids that received no points where they are. Because the initial centroids and the iteration count are fixed, the whole run is reproducible.
+time_complexity: O(iterations * n * k * d)
+space_complexity: O(n + k * d)
+pitfalls:
+  - Averaging with the wrong denominator after an empty cluster
+  - Non-deterministic tie-breaking between equidistant centroids
+  - Recomputing assignments with already-moved centroids inside one iteration

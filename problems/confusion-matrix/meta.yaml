@@ -1,0 +1,16 @@
+title: Build a Confusion Matrix
+difficulty: Easy
+category: Model Evaluation
+tags: [metrics, classification]
+time_limit: 2
+memory_limit: 128000
+constraints:
+  - 1 <= len(y_true) == len(y_pred) <= 10^5
+  - 2 <= num_classes <= 20
+editorial_summary: Allocate a num_classes x num_classes zero matrix and increment cell [true][pred] for every pair in one pass.
+editorial_approach: The matrix convention matters - rows index the true class, columns index the prediction. Everything else is a single zip loop over the two label lists.
+time_complexity: O(n + k^2)
+space_complexity: O(k^2)
+pitfalls:
+  - Transposing the matrix (rows must be the TRUE class)
+  - Sizing the matrix from the observed labels instead of num_classes

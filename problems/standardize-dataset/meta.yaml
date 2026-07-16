@@ -1,0 +1,15 @@
+title: Standardize Dataset Columns
+difficulty: Easy
+category: Data Preprocessing
+tags: [preprocessing, numpy, pandas]
+time_limit: 2
+memory_limit: 128000
+constraints:
+  - 1 <= rows, cols <= 500
+editorial_summary: Compute each column's mean and population standard deviation, then transform every value to (x - mean) / std, mapping constant columns to zero.
+editorial_approach: Two passes per column - one for the mean, one for the variance (ddof = 0). Guard the constant-column case (std == 0) by emitting 0.0 instead of dividing by zero, then round to 4 decimals.
+time_complexity: O(rows * cols)
+space_complexity: O(rows * cols)
+pitfalls:
+  - Using sample standard deviation (ddof=1) instead of population (ddof=0)
+  - Forgetting the zero-variance column guard

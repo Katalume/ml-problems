@@ -1,0 +1,17 @@
+title: Logistic Regression from Scratch
+difficulty: Medium
+category: Supervised Learning
+tags: [classification, optimization, gradient-descent]
+time_limit: 4
+memory_limit: 128000
+constraints:
+  - 4 <= samples <= 300, 1 <= features <= 6
+  - 0 < lr <= 1, 1 <= epochs <= 5000
+editorial_summary: Train a binary logistic model with full-batch gradient descent on log-loss, then report the learned weights, bias, and predictions.
+editorial_approach: The log-loss gradient is beautifully simple - for each sample the error term is (sigmoid(z) - y). Accumulate error*x_j for each weight and the raw error for the bias, average, and step. Clip z to +/-60 inside the sigmoid so exp never overflows. Predictions threshold the sigmoid at 0.5.
+time_complexity: O(epochs * n * d)
+space_complexity: O(d)
+pitfalls:
+  - math.exp overflow on large |z| without clipping
+  - Forgetting to average the gradients over n
+  - Thresholding at > 0.5 vs >= 0.5 (this contract uses >= 0.5 -> class 1)

@@ -1,0 +1,16 @@
+title: Compute F1 Score from Scratch
+difficulty: Easy
+category: Model Evaluation
+tags: [metrics, classification, scikit-learn]
+time_limit: 2
+memory_limit: 128000
+constraints:
+  - 1 <= len(y_true) == len(y_pred) <= 10^5
+  - labels are 0 or 1
+editorial_summary: Count true positives, false positives and false negatives in one pass, then combine precision and recall with the harmonic mean, guarding every zero denominator.
+editorial_approach: precision = TP/(TP+FP), recall = TP/(TP+FN); each is defined as 0 when its denominator is 0, and F1 = 2*p*r/(p+r) or 0 when p+r == 0. One linear scan suffices.
+time_complexity: O(n)
+space_complexity: O(1)
+pitfalls:
+  - Division by zero when the model predicts no positives
+  - Swapping false positives and false negatives
