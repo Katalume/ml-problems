@@ -1,0 +1,15 @@
+title: Impute Missing Values with the Column Mean
+difficulty: Easy
+category: Data Preprocessing
+tags: [preprocessing, missing-data, pandas]
+time_limit: 2
+memory_limit: 128000
+constraints:
+  - 1 <= rows, cols <= 500
+editorial_summary: Compute each column's mean over its non-null entries, substitute it for the nulls, and round everything to 4 decimals.
+editorial_approach: Two passes per column - collect the non-null values for the mean (an all-null column imputes 0.0), then rewrite the column replacing nulls. Round every emitted value, imputed or not.
+time_complexity: O(rows * cols)
+space_complexity: O(rows * cols)
+pitfalls:
+  - Including the nulls in the denominator of the mean
+  - Forgetting the all-null column fallback

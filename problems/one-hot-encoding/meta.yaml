@@ -1,0 +1,14 @@
+title: One-Hot Encode Categorical Features
+difficulty: Easy
+category: Data Preprocessing
+tags: [preprocessing, feature-engineering, pandas]
+time_limit: 2
+memory_limit: 128000
+constraints:
+  - 1 <= len(values) <= 10^4, 1 <= distinct categories <= 100
+editorial_summary: Sort the unique categories to fix the column order, build an index map, and emit one row per value.
+editorial_approach: The whole trick is a deterministic column order - sorted unique categories - then each value becomes a zero row with a single 1 at its category's index.
+time_complexity: O(n log n)
+space_complexity: O(n * k)
+pitfalls:
+  - Using first-seen order instead of sorted order for the columns

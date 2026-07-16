@@ -1,0 +1,15 @@
+title: ROC AUC from Prediction Scores
+difficulty: Medium
+category: Model Evaluation
+tags: [metrics, classification, ranking]
+time_limit: 3
+memory_limit: 128000
+constraints:
+  - 2 <= n <= 5000, both classes present
+editorial_summary: AUC equals the probability that a random positive outranks a random negative - count concordant pairs with ties worth half.
+editorial_approach: The pair formulation avoids building the ROC curve entirely: for every (positive, negative) pair add 1 if the positive scores higher, 0.5 on a tie. Sorting once and sweeping with cumulative negative counts brings it to O(n log n), which comfortably handles n = 5000 (the naive O(n^2) also fits the limit but is the pitfall to know about).
+time_complexity: O(n log n)
+space_complexity: O(n)
+pitfalls:
+  - Forgetting the 0.5 credit for tied scores
+  - Building an ROC curve with a fixed threshold grid (loses exactness)

@@ -1,0 +1,16 @@
+title: Ridge Regression via the Normal Equation
+difficulty: Medium
+category: Supervised Learning
+tags: [regression, regularization, linear-algebra]
+time_limit: 3
+memory_limit: 128000
+constraints:
+  - 2 <= samples <= 300, 1 <= features <= 6
+  - alpha > 0 guarantees the system is solvable
+editorial_summary: Augment a bias column of ones, assemble A = X^T X + alpha I and b = X^T y, and solve the small linear system with Gaussian elimination.
+editorial_approach: With alpha > 0 the matrix is symmetric positive definite, so Gaussian elimination with partial pivoting is safe and exact enough. Per this contract the bias column is regularized like any other weight - simplest and fully specified. The returned vector is [b, w1, ..., wd].
+time_complexity: O(n * d^2 + d^3)
+space_complexity: O(d^2)
+pitfalls:
+  - Forgetting the ones column (no intercept)
+  - Eliminating without pivoting on near-zero diagonals

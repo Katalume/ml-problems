@@ -1,0 +1,16 @@
+title: The Perceptron Learning Algorithm
+difficulty: Medium
+category: Supervised Learning
+tags: [perceptron, classification, online-learning]
+time_limit: 3
+memory_limit: 128000
+constraints:
+  - 4 <= samples <= 500, 1 <= features <= 6
+  - 1 <= epochs <= 200
+editorial_summary: Sweep the data in order for a fixed number of epochs, updating the weights only on misclassified points, then report weights and final predictions.
+editorial_approach: With labels in {-1, +1}, a point is misclassified when y * (w.x + b) <= 0 - note the <=, so points exactly on the boundary trigger updates. The update is w += lr * y * x, b += lr * y. Because the sweep order and epoch count are fixed, the run is exactly reproducible.
+time_complexity: O(epochs * n * d)
+space_complexity: O(d)
+pitfalls:
+  - Using < 0 instead of <= 0 for the misclassification test
+  - Shuffling the data (the contract is in-order sweeps)

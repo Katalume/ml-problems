@@ -1,0 +1,17 @@
+title: Gaussian Naive Bayes Classifier
+difficulty: Medium
+category: Supervised Learning
+tags: [naive-bayes, classification, probability]
+time_limit: 3
+memory_limit: 128000
+constraints:
+  - 4 <= train samples <= 1000, 1 <= features <= 8, 2 <= classes <= 5
+  - every class appears at least twice in training
+editorial_summary: Estimate per-class feature means and population variances plus log priors, then classify by the highest joint log-likelihood.
+editorial_approach: Work entirely in log space - log prior plus the sum of per-feature Gaussian log densities. Add the 1e-9 variance floor so a zero-variance feature cannot divide by zero. Ties on the final score go to the smaller class index via strict greater-than comparison.
+time_complexity: O(n * d + m * k * d)
+space_complexity: O(k * d)
+pitfalls:
+  - Multiplying raw probabilities (underflow) instead of summing logs
+  - Sample variance (n-1) instead of population variance
+  - Missing the variance floor

@@ -1,0 +1,14 @@
+title: MSE and MAE Regression Metrics
+difficulty: Easy
+category: Model Evaluation
+tags: [metrics, regression]
+time_limit: 2
+memory_limit: 128000
+constraints:
+  - 1 <= len(y_true) == len(y_pred) <= 10^5
+editorial_summary: Accumulate squared and absolute residuals in one pass and divide by n.
+editorial_approach: MSE punishes large errors quadratically while MAE is robust to outliers; reporting both in one pass is a single loop over the residuals. Round only at the end.
+time_complexity: O(n)
+space_complexity: O(1)
+pitfalls:
+  - Rounding residuals before averaging

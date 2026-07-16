@@ -1,0 +1,17 @@
+title: Viterbi Decoding for Hidden Markov Models
+difficulty: Hard
+category: NLP
+tags: [hmm, dynamic-programming, sequence-models]
+time_limit: 5
+memory_limit: 256000
+constraints:
+  - 2 <= states <= 20, 1 <= observations sequence <= 500
+  - probabilities may be zero - work in log space with -inf
+editorial_summary: Dynamic programming over log probabilities with backpointers; strict greater-than comparison makes tie-breaking (lowest previous state) automatic.
+editorial_approach: dp[t][s] is the best log probability of any state path ending in state s after t observations. Initialize with log(start) + log(emit), transition with max over previous states, store the argmax as a backpointer, and walk the pointers back from the best final state. Handle zero probabilities as -infinity; iterating previous states in increasing order with a strict > comparison implements the smallest-index tie rule for free.
+time_complexity: O(T * S^2)
+space_complexity: O(T * S)
+pitfalls:
+  - Multiplying probabilities (underflow after ~300 steps) instead of adding logs
+  - log(0) crashes - map zero probability to -infinity explicitly
+  - Tie-breaking: >= instead of > picks the LAST best state, not the first

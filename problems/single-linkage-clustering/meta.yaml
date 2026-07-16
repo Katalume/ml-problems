@@ -1,0 +1,16 @@
+title: Single-Linkage Agglomerative Clustering
+difficulty: Hard
+category: Unsupervised Learning
+tags: [clustering, hierarchical, unsupervised]
+time_limit: 6
+memory_limit: 256000
+constraints:
+  - k <= samples <= 150, 1 <= features <= 5
+editorial_summary: Repeatedly merge the two clusters whose closest members are nearest, with fully specified tie-breaking, until k clusters remain, then renumber labels deterministically.
+editorial_approach: Keep clusters as sets of point indices. Single-linkage distance is the minimum pairwise Euclidean distance across the two sets. Each round, scan all cluster pairs and merge the best; ties break on the pair's smaller lowest point index, then the other lowest index. Renumbering sorts the surviving clusters by their smallest member. A naive O(n^3) scan passes comfortably at n = 150 - the real difficulty is implementing the tie rules exactly.
+time_complexity: O(n^3)
+space_complexity: O(n^2)
+pitfalls:
+  - Comparing distances without a stable tie rule (results diverge)
+  - Renumbering labels by merge order instead of smallest member
+  - Using centroid distance instead of minimum pairwise distance
