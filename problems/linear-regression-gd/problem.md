@@ -13,7 +13,7 @@ and update `w -= lr * dw`, `b -= lr * db` (both gradients from the same,
 pre-update parameters). Repeat for `epochs` iterations.
 
 ## Input
-A JSON object on stdin: `{"X": [float], "y": [float], "lr": float, "epochs": int}`
+Your `solve(payload)` function receives: `{"X": [float], "y": [float], "lr": float, "epochs": int}`
 
 ## Output
 A JSON object `{"b": float, "w": float}`, both rounded to 4 decimals.

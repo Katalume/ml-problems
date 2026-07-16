@@ -1,5 +1,3 @@
-import json
-import sys
 
 def first_component(X):
     # TODO:
@@ -9,5 +7,6 @@ def first_component(X):
     d = len(X[0])
     return {"component": [0.0] * d, "explained_variance": 0.0}
 
-data = json.loads(sys.stdin.read())
-print(json.dumps(first_component(data["X"])))
+def solve(payload):
+    data = payload
+    return first_component(data["X"])

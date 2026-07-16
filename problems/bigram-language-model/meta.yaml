@@ -1,0 +1,15 @@
+title: Bigram Language Model with Laplace Smoothing
+difficulty: Medium
+category: NLP
+tags: [nlp, language-models, probability]
+time_limit: 3
+memory_limit: 128000
+constraints:
+  - 1 <= corpus sentences <= 500, query tokens all appear in the corpus
+editorial_summary: Count bigrams over <s>-padded sentences, smooth with +1 over vocabulary+1 outcomes, and sum log probabilities of the query.
+editorial_approach: Pad each training sentence with <s> at the start and </s> at the end and count unigrams and bigrams. Score a query sentence (same padding) as the sum of ln((count(a,b)+1)/(count(a)+V+1)) over its bigrams, where V is the corpus vocabulary size WITHOUT the padding symbols but the +1 in the denominator accounts for </s>... simpler: V = distinct tokens including <s> and </s>. This contract defines V as the number of distinct tokens across the padded corpus. Deterministic and exactly checkable.
+time_complexity: O(corpus tokens + query tokens)
+space_complexity: O(bigrams)
+pitfalls:
+  - Forgetting sentence padding
+  - Inconsistent vocabulary definition (this contract: distinct tokens of the PADDED corpus)

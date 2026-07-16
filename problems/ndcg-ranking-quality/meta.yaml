@@ -1,0 +1,15 @@
+title: NDCG - Normalized Discounted Cumulative Gain
+difficulty: Medium
+category: Model Evaluation
+tags: [ranking, recommender-systems, metrics]
+time_limit: 3
+memory_limit: 128000
+constraints:
+  - 1 <= k <= len(relevances) <= 10^4, at least one positive relevance
+editorial_summary: DCG discounts gains by log2(position + 1); dividing by the ideal ordering's DCG normalizes to [0, 1].
+editorial_approach: DCG@k = sum_{i=1..k} (2^rel_i - 1) / log2(i + 1) over the GIVEN order; IDCG@k uses the same formula over relevances sorted descending. NDCG = DCG / IDCG. The exponential gain form is the industry standard (web search); the tests check the exact formula, positions starting at 1.
+time_complexity: O(n log n)
+space_complexity: O(n)
+pitfalls:
+  - Linear gain (rel_i) instead of exponential (2^rel - 1)
+  - Positions starting at 0 in the log discount

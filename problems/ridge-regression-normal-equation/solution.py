@@ -1,7 +1,5 @@
-import json
-import sys
 
-def solve(A, b):
+def solve_linear_system(A, b):
     m = len(A)
     M = [row[:] + [b[i]] for i, row in enumerate(A)]
     for col in range(m):
@@ -24,7 +22,8 @@ def ridge(X, y, alpha):
     A = [[sum(Z[i][a] * Z[i][b] for i in range(n)) + (alpha if a == b else 0.0)
           for b in range(m)] for a in range(m)]
     rhs = [sum(Z[i][a] * y[i] for i in range(n)) for a in range(m)]
-    return [round(v, 4) for v in solve(A, rhs)]
+    return [round(v, 4) for v in solve_linear_system(A, rhs)]
 
-data = json.loads(sys.stdin.read())
-print(json.dumps(ridge(data["X"], data["y"], data["alpha"])))
+def solve(payload):
+    data = payload
+    return ridge(data["X"], data["y"], data["alpha"])

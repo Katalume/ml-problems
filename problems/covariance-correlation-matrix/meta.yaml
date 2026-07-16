@@ -1,0 +1,15 @@
+title: Covariance and Correlation Matrices
+difficulty: Medium
+category: Data Preprocessing
+tags: [statistics, linear-algebra, feature-engineering]
+time_limit: 3
+memory_limit: 256000
+constraints:
+  - 2 <= rows <= 1000, 1 <= cols <= 12, no constant columns
+editorial_summary: Center the columns, cov = X_c^T X_c / (n-1), and correlation divides each entry by the two column standard deviations.
+editorial_approach: This contract uses the SAMPLE convention (n-1) that numpy.cov and pandas use by default. corr[a][b] = cov[a][b] / (std_a * std_b), where std is sqrt of the diagonal. Compute in full precision and round at the end; the diagonal of the correlation matrix is exactly 1.0.
+time_complexity: O(rows * cols^2)
+space_complexity: O(cols^2)
+pitfalls:
+  - Population (n) instead of sample (n-1) normalization
+  - Deriving stds from re-rounded covariances

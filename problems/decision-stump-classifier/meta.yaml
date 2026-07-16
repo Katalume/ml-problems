@@ -1,0 +1,15 @@
+title: Train and Apply a Decision Stump
+difficulty: Medium
+category: Supervised Learning
+tags: [decision-trees, classification, boosting]
+time_limit: 4
+memory_limit: 128000
+constraints:
+  - 2 <= samples <= 2000, 1 <= features <= 8, binary labels
+editorial_summary: Search every feature and midpoint threshold for the split minimizing misclassification error with majority-vote leaves, tie-breaking on feature then threshold, then classify the test set.
+editorial_approach: For each feature, sort the values and evaluate midpoints between consecutive distinct values. Each side predicts its majority label (ties -> label 0). The error is the count of training mistakes; keep the (error, feature, threshold) minimum, comparing tuples so ties resolve to the smaller feature index then smaller threshold. Prediction: value <= threshold -> left leaf label, else right.
+time_complexity: O(d * n log n + d * n * candidates) naive, fine at this scale
+space_complexity: O(n)
+pitfalls:
+  - Leaf majority ties must go to label 0
+  - Candidates at data values instead of midpoints

@@ -1,0 +1,13 @@
+title: Balanced Class Weights
+difficulty: Easy
+category: Supervised Learning
+tags: [imbalanced-data, classification]
+time_limit: 2
+memory_limit: 128000
+constraints:
+  - 1 <= len(labels) <= 10^5
+editorial_summary: The sklearn balanced formula - n / (k * count_c) per observed class.
+time_complexity: O(n)
+space_complexity: O(k)
+pitfalls:
+  - Using the total class count k from a spec instead of the OBSERVED classes

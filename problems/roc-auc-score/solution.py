@@ -1,5 +1,3 @@
-import json
-import sys
 from itertools import groupby
 
 def roc_auc(y_true, scores):
@@ -18,5 +16,6 @@ def roc_auc(y_true, scores):
         seen_neg += g_neg
     return round(total / (n_pos * n_neg), 4)
 
-data = json.loads(sys.stdin.read())
-print(json.dumps(roc_auc(data["y_true"], data["scores"])))
+def solve(payload):
+    data = payload
+    return roc_auc(data["y_true"], data["scores"])

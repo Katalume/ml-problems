@@ -6,17 +6,32 @@ on:
   workflow_dispatch:
 
 jobs:
-  sync:
+  # Runs repository code (validator + reference solutions) but has NO secrets.
+  build:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - name: Validate
+      - name: Validate every problem against its reference solution
         run: python3 tools/validate.py
       - name: Build the import bundle
         run: python3 tools/export.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: problems-bundle
+          path: build/problems.json
+
+  # Has the secrets but never checks out or executes repository code - it only
+  # downloads the immutable artifact from the build job and POSTs it.
+  sync:
+    needs: build
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: problems-bundle
       - name: Import into the backend
         env:
           IMPORT_URL: ${{ secrets.KATALUME_IMPORT_URL }}
@@ -24,14 +39,13 @@ jobs:
         run: |
           if [ -z "$IMPORT_URL" ] || [ -z "$IMPORT_TOKEN" ]; then
             echo "KATALUME_IMPORT_URL / KATALUME_IMPORT_TOKEN secrets not set."
-            echo "Skipping sync — the catalog is validated and the bundle is built."
-            echo "Set both secrets once the backend is deployed to enable auto-sync."
+            echo "Skipping sync - the catalog is validated and the bundle is built."
             exit 0
           fi
           code=$(curl -sS -o /tmp/resp.json -w "%{http_code}" \
             -X POST "$IMPORT_URL/api/import/problems" \
             -H "Authorization: Bearer $IMPORT_TOKEN" \
             -H "Content-Type: application/json" \
-            --data-binary @build/problems.json)
+            --data-binary @problems.json)
           cat /tmp/resp.json; echo
           [ "$code" = "200" ] || { echo "import failed with HTTP $code"; exit 1; }

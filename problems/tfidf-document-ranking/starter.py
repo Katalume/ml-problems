@@ -1,5 +1,3 @@
-import json
-import sys
 
 def rank(docs, query):
     # TODO: tokenize (lowercase, split on non-alphanumeric), smoothed idf from
@@ -7,5 +5,6 @@ def rank(docs, query):
     n = len(docs)
     return {"ranking": list(range(n)), "scores": [0.0] * n}
 
-data = json.loads(sys.stdin.read())
-print(json.dumps(rank(data["docs"], data["query"])))
+def solve(payload):
+    data = payload
+    return rank(data["docs"], data["query"])

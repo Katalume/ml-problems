@@ -1,0 +1,14 @@
+title: Shannon Entropy of a Label Distribution
+difficulty: Easy
+category: Supervised Learning
+tags: [information-theory, decision-trees]
+time_limit: 2
+memory_limit: 128000
+constraints:
+  - 1 <= len(labels) <= 10^5
+editorial_summary: Count label frequencies, convert to probabilities, and sum -p*log2(p), skipping zero probabilities.
+time_complexity: O(n)
+space_complexity: O(k)
+pitfalls:
+  - log(0) from classes with zero count - skip them
+  - Natural log instead of log base 2

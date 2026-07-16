@@ -1,0 +1,13 @@
+title: L2-Normalize Feature Rows
+difficulty: Easy
+category: Data Preprocessing
+tags: [preprocessing, embeddings]
+time_limit: 2
+memory_limit: 128000
+constraints:
+  - 1 <= rows <= 2000, 1 <= cols <= 50
+editorial_summary: Divide every row by its Euclidean norm; all-zero rows stay zero.
+time_complexity: O(rows * cols)
+space_complexity: O(rows * cols)
+pitfalls:
+  - Dividing a zero row by zero

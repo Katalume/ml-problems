@@ -1,0 +1,14 @@
+title: Intersection over Union for Bounding Boxes
+difficulty: Easy
+category: Model Evaluation
+tags: [computer-vision, object-detection, metrics]
+time_limit: 2
+memory_limit: 128000
+constraints:
+  - boxes are [x1, y1, x2, y2] with x1 < x2, y1 < y2
+editorial_summary: Clamp the intersection rectangle to non-negative width and height, then divide by the union area.
+time_complexity: O(1)
+space_complexity: O(1)
+pitfalls:
+  - Negative widths for disjoint boxes must clamp to 0
+  - Subtracting the intersection once from the union sum

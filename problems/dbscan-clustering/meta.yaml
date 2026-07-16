@@ -1,0 +1,16 @@
+title: DBSCAN Density Clustering
+difficulty: Medium
+category: Unsupervised Learning
+tags: [clustering, dbscan, unsupervised]
+time_limit: 5
+memory_limit: 256000
+constraints:
+  - 1 <= n <= 400, 1 <= d <= 5
+editorial_summary: BFS from unvisited core points in index order; core points expand the frontier, border points join without expanding, everything unreachable is noise.
+editorial_approach: A point is core when its eps-ball (INCLUDING itself) holds at least min_pts points. Scan points in index order; an unvisited core point opens the next cluster id and seeds a FIFO queue. Pop a point, add its neighbours (in index order) if unassigned - but only continue expanding from neighbours that are themselves core. Points never reached by any cluster are noise (-1). Every rule here (queue order, index order, <= eps) is what makes answers unique.
+time_complexity: O(n^2 * d)
+space_complexity: O(n^2)
+pitfalls:
+  - Excluding the point itself from its neighbourhood count
+  - Expanding from border (non-core) points
+  - Using < eps instead of <= eps

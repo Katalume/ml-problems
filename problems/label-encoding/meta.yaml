@@ -1,0 +1,13 @@
+title: Label Encode Categories
+difficulty: Easy
+category: Data Preprocessing
+tags: [preprocessing, feature-engineering]
+time_limit: 2
+memory_limit: 128000
+constraints:
+  - 1 <= len(values) <= 10^5
+editorial_summary: Sort the unique categories, map each to its index, and transform the list.
+time_complexity: O(n log n)
+space_complexity: O(n)
+pitfalls:
+  - First-seen order instead of sorted order

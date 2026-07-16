@@ -1,0 +1,15 @@
+title: Chi-Square Feature Selection
+difficulty: Medium
+category: Data Preprocessing
+tags: [feature-selection, statistics, nlp]
+time_limit: 3
+memory_limit: 128000
+constraints:
+  - 2 <= samples <= 5000, 1 <= binary features <= 200, top_k <= features
+editorial_summary: Score each binary feature against the binary class with the sklearn chi2 statistic (observed vs expected counts of feature PRESENCE per class) and keep the top-k.
+editorial_approach: For feature f: observed[c] = count of samples in class c with the feature 1; expected[c] = total_present * (class_c count / n). chi2(f) = sum_c (obs - exp)^2 / exp, skipping classes with exp = 0. Rank descending (ties -> smaller feature index) and output the top-k indices with their scores.
+time_complexity: O(samples * features)
+space_complexity: O(features)
+pitfalls:
+  - Building the full 2x2 contingency table (sklearn's chi2 only uses presence counts)
+  - Dividing by an expected count of zero

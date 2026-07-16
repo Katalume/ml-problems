@@ -1,0 +1,16 @@
+title: Forward Pass of a Two-Layer Neural Network
+difficulty: Hard
+category: Supervised Learning
+tags: [neural-networks, deep-learning, activations]
+time_limit: 5
+memory_limit: 256000
+constraints:
+  - 1 <= batch <= 200, 1 <= d, h <= 30, 2 <= k <= 10
+editorial_summary: hidden = relu(W1 x + b1), logits = W2 hidden + b2, probabilities = stable softmax, prediction = first argmax.
+editorial_approach: Pure matrix bookkeeping - W1 is h x d so hidden_j = relu(sum_i W1[j][i] * x[i] + b1[j]); W2 is k x h likewise. The two things graders actually catch: subtract the max logit inside softmax (stability) and take the FIRST argmax on ties via a strict > scan. Round probabilities at the very end.
+time_complexity: O(batch * (d * h + h * k))
+space_complexity: O(h + k)
+pitfalls:
+  - Treating W1 as d x h instead of h x d
+  - Naive softmax overflowing on large logits
+  - Ties in argmax resolved to the wrong index

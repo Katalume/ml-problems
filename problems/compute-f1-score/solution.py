@@ -1,5 +1,3 @@
-import json
-import sys
 
 def f1_score(y_true, y_pred):
     tp = sum(1 for t, p in zip(y_true, y_pred) if t == 1 and p == 1)
@@ -11,5 +9,6 @@ def f1_score(y_true, y_pred):
         return 0.0
     return round(2 * precision * recall / (precision + recall), 4)
 
-data = json.loads(sys.stdin.read())
-print(json.dumps(f1_score(data["y_true"], data["y_pred"])))
+def solve(payload):
+    data = payload
+    return f1_score(data["y_true"], data["y_pred"])

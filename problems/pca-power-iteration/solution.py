@@ -1,6 +1,4 @@
-import json
 import math
-import sys
 
 def first_component(X):
     n, d = len(X), len(X[0])
@@ -24,5 +22,6 @@ def first_component(X):
         v = [-x for x in v]
     return {"component": [round(x, 4) for x in v], "explained_variance": round(lam, 4)}
 
-data = json.loads(sys.stdin.read())
-print(json.dumps(first_component(data["X"])))
+def solve(payload):
+    data = payload
+    return first_component(data["X"])

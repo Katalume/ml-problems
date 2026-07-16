@@ -2,26 +2,33 @@
 """Validate every problem folder in problems/.
 
 Checks, per problem:
-  1. meta.yaml parses and satisfies the schema (see SCHEMA.md).
+  1. meta.yaml parses, satisfies the schema, and uses an approved category.
   2. Folder name == slug, unique across the catalog.
   3. problem.md, starter.py, solution.py, testcases.json all present.
-  4. Testcase count matches the difficulty policy:
-       Easy 5-10, Medium 20-30, Hard 40-80.
-  5. At least one public (sample) testcase.
-  6. solution.py, run with each testcase's input on stdin, prints EXACTLY the
-     stored expectedOutput (whitespace-trimmed compare, same as the judge).
+  4. starter.py and solution.py honour the EXECUTION CONTRACT of the in-browser
+     runner (frontend/public/python-runner.worker.mjs):
+       - define a callable solve(payload)
+       - import only sandbox-approved standard-library modules (no sys, no io)
+       - no stdin/stdout usage
+  5. Testcase counts match the difficulty policy: Easy 5-10, Medium 20-30,
+     Hard 40-80; at least one public (sample) case; IO strings within 1 MB.
+  6. solution.py's solve(), fed each testcase's parsed input, must reproduce
+     the stored expectedOutput under the runner's own comparison (JSON parsed,
+     floats compared with 1e-6 tolerance, recursive over lists/dicts).
 
 Usage:
   python3 tools/validate.py            # validate everything
   python3 tools/validate.py <slug>...  # validate specific problems
 
 Exit code 0 = catalog is sound; 1 = at least one failure.
-No third-party dependencies: meta.yaml uses a flat key/value + list subset of
-YAML parsed here directly, so CI needs nothing beyond CPython.
+No third-party dependencies.
 """
 import json
+import math
+import re
 import subprocess
 import sys
+import tempfile
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -30,11 +37,60 @@ PROBLEMS_DIR = ROOT / "problems"
 DIFFICULTY_POLICY = {"Easy": (5, 10), "Medium": (20, 30), "Hard": (40, 80)}
 REQUIRED_FILES = ["meta.yaml", "problem.md", "starter.py", "solution.py", "testcases.json"]
 REQUIRED_META = ["title", "difficulty", "category", "tags", "time_limit", "memory_limit"]
-MAX_IO_BYTES = 1_048_576  # backend Testcase maxlength
+APPROVED_CATEGORIES = {
+    "Supervised Learning", "Unsupervised Learning", "Data Preprocessing",
+    "Model Evaluation", "NLP",
+}
+# Mirror of _safe_modules in the browser runner.
+SAFE_MODULES = {
+    "bisect", "collections", "decimal", "fractions", "functools", "heapq",
+    "itertools", "json", "math", "random", "re", "statistics", "string",
+}
+IMPORT_RE = re.compile(r"^\s*(?:import|from)\s+([A-Za-z_][A-Za-z0-9_]*)", re.M)
+MAX_IO_BYTES = 1_048_576
+
+# Runs a solution the same way the browser harness does and prints the
+# canonical JSON of the result (floats rounded to 8, like the runner).
+HARNESS = r'''
+import json, math, sys
+src = open(sys.argv[1], encoding="utf-8").read()
+ns = {"__name__": "katalume_solution"}
+exec(compile(src, "solution.py", "exec"), ns, ns)
+solve = ns.get("solve")
+if not callable(solve):
+    print("NO_SOLVE", file=sys.stderr); sys.exit(3)
+def jsonable(v):
+    if isinstance(v, (tuple, list)):
+        return [jsonable(x) for x in v]
+    if isinstance(v, dict):
+        return {str(k): jsonable(x) for k, x in v.items()}
+    if isinstance(v, float):
+        if not math.isfinite(v):
+            raise ValueError("non-finite float")
+        return round(v, 8)
+    if v is None or isinstance(v, (str, int, bool)):
+        return v
+    raise TypeError(type(v).__name__)
+payload = json.loads(sys.stdin.read())
+print(json.dumps(jsonable(solve(payload)), separators=(",", ":")))
+'''
+
+
+def close(actual, expected):
+    """The runner's comparison: numeric 1e-6 tolerance, recursive containers."""
+    if isinstance(actual, bool) or isinstance(expected, bool):
+        return actual == expected
+    if isinstance(actual, (int, float)) and isinstance(expected, (int, float)):
+        return math.isclose(float(actual), float(expected), rel_tol=1e-6, abs_tol=1e-6)
+    if isinstance(actual, list) and isinstance(expected, list):
+        return len(actual) == len(expected) and all(close(a, e) for a, e in zip(actual, expected))
+    if isinstance(actual, dict) and isinstance(expected, dict):
+        return actual.keys() == expected.keys() and all(close(actual[k], expected[k]) for k in actual)
+    return actual == expected
 
 
 def parse_meta(path):
-    """Parse the flat YAML subset used by meta.yaml (scalars + inline/block lists)."""
+    """Parse the flat YAML subset used by meta.yaml (scalars + lists)."""
     meta, current_list_key = {}, None
     for raw in path.read_text(encoding="utf-8").splitlines():
         line = raw.rstrip()
@@ -64,18 +120,19 @@ def parse_meta(path):
     return meta
 
 
-def run_solution(solution, stdin_text, time_limit):
-    proc = subprocess.run(
-        [sys.executable, str(solution)],
-        input=stdin_text,
-        capture_output=True,
-        text=True,
-        timeout=max(float(time_limit) * 4, 10.0),
-    )
-    return proc
+def lint_contract(code, label, errors):
+    """Enforce the browser sandbox contract on a source file."""
+    for root in IMPORT_RE.findall(code):
+        if root not in SAFE_MODULES:
+            errors.append(f"{label}: imports '{root}' which the runner sandbox blocks")
+    if "def solve(" not in code:
+        errors.append(f"{label}: must define solve(payload)")
+    for banned in ("sys.stdin", "sys.stdout", "input(", "print("):
+        if banned in code:
+            errors.append(f"{label}: uses {banned} — return the answer from solve() instead")
 
 
-def validate_problem(folder, seen_slugs, errors):
+def validate_problem(folder, harness_path, seen_slugs, errors):
     slug = folder.name
     fail = lambda msg: errors.append(f"[{slug}] {msg}")
 
@@ -98,13 +155,22 @@ def validate_problem(folder, seen_slugs, errors):
     if slug in seen_slugs:
         fail("duplicate slug")
     seen_slugs.add(slug)
+    if not re.fullmatch(r"[a-z0-9]+(-[a-z0-9]+)*", slug):
+        fail("slug must be kebab-case")
 
+    title = str(meta.get("title", ""))
+    if not title or len(title) > 160:
+        fail("title must be 1-160 characters")
+    if meta.get("category") not in APPROVED_CATEGORIES:
+        fail(f"category {meta.get('category')!r} not in {sorted(APPROVED_CATEGORIES)}")
     difficulty = meta.get("difficulty")
     if difficulty not in DIFFICULTY_POLICY:
         fail(f"difficulty must be one of {sorted(DIFFICULTY_POLICY)}, got {difficulty!r}")
         return
-    if not isinstance(meta.get("tags"), list) or not meta["tags"]:
-        fail("tags must be a non-empty list")
+    tags = meta.get("tags")
+    if not isinstance(tags, list) or not tags or not all(
+            isinstance(t, str) and 0 < len(t) <= 50 for t in tags):
+        fail("tags must be a non-empty list of strings <= 50 chars")
     if not (0.1 <= float(meta.get("time_limit", 0)) <= 30):
         fail("time_limit must be within 0.1-30 seconds")
     if not (16000 <= int(meta.get("memory_limit", 0)) <= 512000):
@@ -113,6 +179,17 @@ def validate_problem(folder, seen_slugs, errors):
     statement = (folder / "problem.md").read_text(encoding="utf-8")
     if len(statement.strip()) < 200:
         fail("problem.md looks too thin (<200 chars) for a furnished problem")
+    if "stdin" in statement or "stdout" in statement:
+        fail("problem.md still references stdin/stdout — the contract is solve(payload)")
+
+    starter = (folder / "starter.py").read_text(encoding="utf-8")
+    solution_code = (folder / "solution.py").read_text(encoding="utf-8")
+    lint_contract(starter, "starter.py", lambda_errors := [])
+    lint_contract(solution_code, "solution.py", lambda_errors)
+    for e in lambda_errors:
+        fail(e)
+    if lambda_errors:
+        return
 
     try:
         testcases = json.loads((folder / "testcases.json").read_text(encoding="utf-8"))
@@ -138,14 +215,27 @@ def validate_problem(folder, seen_slugs, errors):
             fail(f"testcase {i}: exceeds 1MB IO limit")
             continue
         try:
-            proc = run_solution(solution, tc["input"], meta.get("time_limit", 2))
+            json.loads(tc["input"])
+            expected = json.loads(tc["expectedOutput"])
+        except json.JSONDecodeError:
+            fail(f"testcase {i}: input/expectedOutput must be valid JSON")
+            continue
+        try:
+            proc = subprocess.run(
+                [sys.executable, str(harness_path), str(solution)],
+                input=tc["input"],
+                capture_output=True,
+                text=True,
+                timeout=max(float(meta.get("time_limit", 2)) * 4, 10.0),
+            )
         except subprocess.TimeoutExpired:
             fail(f"testcase {i}: reference solution timed out")
             continue
         if proc.returncode != 0:
-            fail(f"testcase {i}: solution crashed: {proc.stderr.strip()[:300]}")
+            fail(f"testcase {i}: solution failed: {proc.stderr.strip()[:300]}")
             continue
-        if proc.stdout.strip() != tc["expectedOutput"].strip():
+        actual = json.loads(proc.stdout)
+        if not close(actual, expected):
             fail(
                 f"testcase {i}: output mismatch\n"
                 f"    expected: {tc['expectedOutput'].strip()[:200]}\n"
@@ -167,8 +257,11 @@ def main():
         return 1
 
     errors, seen = [], set()
+    with tempfile.NamedTemporaryFile("w", suffix=".py", delete=False) as fh:
+        fh.write(HARNESS)
+        harness_path = fh.name
     for folder in folders:
-        validate_problem(folder, seen, errors)
+        validate_problem(folder, harness_path, seen, errors)
         status = "FAIL" if any(e.startswith(f"[{folder.name}]") for e in errors) else "ok"
         print(f"  {status:4}  {folder.name}")
 

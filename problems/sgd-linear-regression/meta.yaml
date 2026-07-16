@@ -1,0 +1,15 @@
+title: Stochastic Gradient Descent for Linear Regression
+difficulty: Medium
+category: Supervised Learning
+tags: [regression, optimization, sgd]
+time_limit: 3
+memory_limit: 128000
+constraints:
+  - 2 <= samples <= 1000, 1 <= features <= 6, 1 <= epochs <= 100
+editorial_summary: One update per sample, sweeping the data in order each epoch - the per-sample gradient of squared error is 2 * residual * x.
+editorial_approach: Unlike full-batch GD, SGD updates immediately after every sample, so the parameter trajectory depends on the data order - which this contract fixes. For sample (x, y): r = w.x + b - y, then w_j -= lr * 2 * r * x_j and b -= lr * 2 * r, using r computed BEFORE the update.
+time_complexity: O(epochs * n * d)
+space_complexity: O(d)
+pitfalls:
+  - Averaging gradients over the dataset (that is batch GD, not SGD)
+  - Shuffling - the contract sweeps in the given order

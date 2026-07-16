@@ -1,0 +1,13 @@
+title: Bag-of-Words Count Vectors
+difficulty: Easy
+category: NLP
+tags: [nlp, feature-engineering, text]
+time_limit: 2
+memory_limit: 128000
+constraints:
+  - 1 <= len(docs) <= 500, each doc <= 2000 chars
+editorial_summary: Tokenize by lowercasing and splitting on non-alphanumerics, build a sorted vocabulary, and count per document.
+time_complexity: O(total tokens + V log V)
+space_complexity: O(docs * V)
+pitfalls:
+  - Vocabulary in first-seen order instead of sorted

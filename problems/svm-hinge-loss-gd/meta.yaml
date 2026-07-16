@@ -1,0 +1,15 @@
+title: Linear SVM via Subgradient Descent
+difficulty: Medium
+category: Supervised Learning
+tags: [svm, classification, optimization]
+time_limit: 4
+memory_limit: 128000
+constraints:
+  - 4 <= samples <= 500, 1 <= features <= 6, 1 <= epochs <= 500
+editorial_summary: Full-batch subgradient descent on the L2-regularized hinge loss - margin violators contribute -y*x, everyone contributes the regularizer.
+editorial_approach: The objective is lambda/2 ||w||^2 + (1/n) sum max(0, 1 - y(w.x + b)). Each epoch, with current parameters: violators are samples with y*(w.x+b) < 1 (STRICT). grad_w = lambda*w - (1/n) sum over violators of y*x; grad_b = -(1/n) sum over violators of y. The bias is not regularized. Fixed epochs from zero initialization keeps it exact.
+time_complexity: O(epochs * n * d)
+space_complexity: O(d)
+pitfalls:
+  - Regularizing the bias
+  - Using <= 1 for the margin test instead of < 1

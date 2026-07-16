@@ -1,0 +1,15 @@
+title: PageRank with Damping
+difficulty: Medium
+category: Unsupervised Learning
+tags: [graphs, ranking, linear-algebra]
+time_limit: 3
+memory_limit: 128000
+constraints:
+  - 2 <= nodes <= 200, 10 <= iterations <= 200
+editorial_summary: Iterate r = (1-d)/n + d * (link mass + dangling mass spread uniformly) for a fixed number of rounds from the uniform start.
+editorial_approach: Each iteration every page shares its rank equally over its out-links; pages with no out-links (dangling) spread their rank over ALL pages. Add the teleport term (1-d)/n. Starting from the uniform vector and running a fixed iteration count makes the answer exact and order-independent.
+time_complexity: O(iters * (nodes + edges))
+space_complexity: O(nodes)
+pitfalls:
+  - Losing the dangling-node mass (ranks stop summing to 1)
+  - Updating in place mid-iteration instead of double-buffering

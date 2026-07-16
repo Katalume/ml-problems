@@ -1,5 +1,3 @@
-import json
-import sys
 
 def impute(X):
     rows, cols = len(X), len(X[0])
@@ -12,5 +10,6 @@ def impute(X):
             out[r][c] = round(v, 4)
     return out
 
-data = json.loads(sys.stdin.read())
-print(json.dumps(impute(data["X"])))
+def solve(payload):
+    data = payload
+    return impute(data["X"])

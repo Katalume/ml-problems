@@ -1,5 +1,3 @@
-import json
-import sys
 
 def train(X, y, lr, epochs):
     d = len(X[0])
@@ -8,5 +6,6 @@ def train(X, y, lr, epochs):
     preds = [1] * len(X)
     return {"weights": [round(v, 4) for v in w], "b": round(b, 4), "preds": preds}
 
-data = json.loads(sys.stdin.read())
-print(json.dumps(train(data["X"], data["y"], data["lr"], data["epochs"])))
+def solve(payload):
+    data = payload
+    return train(data["X"], data["y"], data["lr"], data["epochs"])

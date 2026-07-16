@@ -7,7 +7,7 @@ and **predicted class is `j`**. Classes that never appear still get their row
 and column of zeros.
 
 ## Input
-A JSON object on stdin: `{"y_true": [int], "y_pred": [int], "num_classes": int}`
+Your `solve(payload)` function receives: `{"y_true": [int], "y_pred": [int], "num_classes": int}`
 
 ## Output
 The matrix as a JSON list of lists of integers.

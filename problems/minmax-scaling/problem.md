@@ -7,7 +7,7 @@ then transform every value to `(x - min) / (max - min)`. If a column is
 constant (`max == min`), output 0.0 for that whole column.
 
 ## Input
-A JSON object on stdin: `{"X": [[float]]}` (row-major matrix).
+Your `solve(payload)` function receives: `{"X": [[float]]}` (row-major matrix).
 
 ## Output
 The scaled matrix as JSON, every value rounded to 4 decimals.

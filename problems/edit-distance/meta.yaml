@@ -1,0 +1,15 @@
+title: Levenshtein Edit Distance
+difficulty: Medium
+category: NLP
+tags: [nlp, dynamic-programming, similarity]
+time_limit: 3
+memory_limit: 128000
+constraints:
+  - 0 <= len(a), len(b) <= 1000
+editorial_summary: Classic DP - dp[i][j] is the distance between the first i chars of a and first j of b.
+editorial_approach: dp[i][0] = i, dp[0][j] = j; transition min(delete, insert, substitute) with substitution free on equal characters. Two rolling rows keep memory linear. This distance drives spell-checkers, fuzzy joins, and OCR post-processing.
+time_complexity: O(len(a) * len(b))
+space_complexity: O(min(len(a), len(b)))
+pitfalls:
+  - Off-by-one in the base rows
+  - Recursion without memoization exploding on 1000-char inputs

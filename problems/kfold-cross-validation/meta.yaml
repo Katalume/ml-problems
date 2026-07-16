@@ -1,0 +1,14 @@
+title: K-Fold Cross-Validation Indices
+difficulty: Medium
+category: Model Evaluation
+tags: [cross-validation, evaluation]
+time_limit: 2
+memory_limit: 128000
+constraints:
+  - 2 <= k <= n <= 10^4
+editorial_summary: The first n mod k folds get one extra sample; folds are contiguous index ranges in order.
+editorial_approach: sklearn's KFold without shuffling - fold sizes are floor(n/k), with the first n mod k folds getting one extra. Walk a cursor through range(n) handing each fold its slice as the test set; the train set is everything else in ascending order. The details (which folds are bigger, index order) are exactly what is tested.
+time_complexity: O(n * k)
+space_complexity: O(n * k)
+pitfalls:
+  - Distributing the remainder to the LAST folds instead of the first

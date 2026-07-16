@@ -1,7 +1,5 @@
-import json
 import math
 import re
-import sys
 from collections import Counter
 
 TOKEN = re.compile(r"[a-z0-9]+")
@@ -40,5 +38,6 @@ def rank(docs, query):
     order = sorted(range(n), key=lambda i: (-round(scores[i], 6), i))
     return {"ranking": order, "scores": [round(s, 4) for s in scores]}
 
-data = json.loads(sys.stdin.read())
-print(json.dumps(rank(data["docs"], data["query"])))
+def solve(payload):
+    data = payload
+    return rank(data["docs"], data["query"])

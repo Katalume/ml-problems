@@ -1,0 +1,13 @@
+title: Cosine Similarity
+difficulty: Easy
+category: NLP
+tags: [similarity, nlp, embeddings]
+time_limit: 2
+memory_limit: 128000
+constraints:
+  - 1 <= len(a) == len(b) <= 10^5
+editorial_summary: Dot product over the product of norms, with a zero-vector guard.
+time_complexity: O(n)
+space_complexity: O(1)
+pitfalls:
+  - Not guarding zero-norm vectors

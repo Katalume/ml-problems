@@ -1,6 +1,4 @@
-import json
 import math
-import sys
 
 def predict(X_train, y_train, X_test, k):
     preds = []
@@ -15,5 +13,6 @@ def predict(X_train, y_train, X_test, k):
         preds.append(best[0])
     return preds
 
-data = json.loads(sys.stdin.read())
-print(json.dumps(predict(data["X_train"], data["y_train"], data["X_test"], data["k"])))
+def solve(payload):
+    data = payload
+    return predict(data["X_train"], data["y_train"], data["X_test"], data["k"])

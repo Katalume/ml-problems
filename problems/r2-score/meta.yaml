@@ -1,0 +1,13 @@
+title: R-squared - Coefficient of Determination
+difficulty: Easy
+category: Model Evaluation
+tags: [metrics, regression]
+time_limit: 2
+memory_limit: 128000
+constraints:
+  - 2 <= n <= 10^5, y_true is never constant
+editorial_summary: One minus the ratio of residual to total sum of squares around the mean.
+time_complexity: O(n)
+space_complexity: O(1)
+pitfalls:
+  - Using the mean of predictions instead of the mean of y_true in SS_tot

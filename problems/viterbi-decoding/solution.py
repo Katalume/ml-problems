@@ -1,6 +1,4 @@
-import json
 import math
-import sys
 
 def ln(p):
     return math.log(p) if p > 0 else -math.inf
@@ -29,5 +27,6 @@ def viterbi(start, trans, emit, obs):
         path.append(back[t][path[-1]])
     return path[::-1]
 
-data = json.loads(sys.stdin.read())
-print(json.dumps(viterbi(data["start"], data["trans"], data["emit"], data["obs"])))
+def solve(payload):
+    data = payload
+    return viterbi(data["start"], data["trans"], data["emit"], data["obs"])

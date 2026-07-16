@@ -1,0 +1,15 @@
+title: KNN Imputation of Missing Values
+difficulty: Medium
+category: Data Preprocessing
+tags: [preprocessing, missing-data, knn]
+time_limit: 4
+memory_limit: 256000
+constraints:
+  - 2 <= rows <= 300, 1 <= cols <= 8, k >= 1
+editorial_summary: For each missing cell, find the k nearest rows (distance over co-observed columns, scaled by column count) that have the value, and average them.
+editorial_approach: The distance between two rows uses only columns observed in BOTH, computed as sqrt(mean of squared diffs over those columns) - the mean makes rows with different overlap comparable. Candidate donors for cell (r, c) are rows with column c present and at least one co-observed column with r; take the k nearest (ties -> smaller row index), average their column-c values. If no donor exists, fall back to the column mean over observed values.
+time_complexity: O(rows^2 * cols)
+space_complexity: O(rows * cols)
+pitfalls:
+  - Comparing raw sums over different numbers of co-observed columns
+  - Forgetting the no-donor fallback

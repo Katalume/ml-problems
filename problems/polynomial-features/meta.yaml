@@ -1,0 +1,14 @@
+title: Degree-2 Polynomial Features
+difficulty: Easy
+category: Data Preprocessing
+tags: [feature-engineering, regression]
+time_limit: 2
+memory_limit: 256000
+constraints:
+  - 1 <= rows <= 1000, 1 <= d <= 10
+editorial_summary: Emit [1, features, then all products x_i * x_j with i <= j in row-major order].
+time_complexity: O(rows * d^2)
+space_complexity: O(rows * d^2)
+pitfalls:
+  - Wrong feature order (the contract fixes it exactly)
+  - Duplicating x_i * x_j and x_j * x_i

@@ -1,0 +1,13 @@
+title: Build Lag Features for Forecasting
+difficulty: Easy
+category: Data Preprocessing
+tags: [time-series, feature-engineering]
+time_limit: 2
+memory_limit: 128000
+constraints:
+  - 1 <= max(lags) < len(series) <= 10^4, lags are distinct positive ints
+editorial_summary: Each usable timestep t emits [series[t - lag] for each lag] with the target series[t]; the first max(lags) steps are dropped.
+time_complexity: O(n * len(lags))
+space_complexity: O(n * len(lags))
+pitfalls:
+  - Off-by-one on which rows have all their lags available

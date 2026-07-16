@@ -1,0 +1,13 @@
+title: Turn Probabilities into Labels
+difficulty: Easy
+category: Model Evaluation
+tags: [classification, calibration]
+time_limit: 2
+memory_limit: 128000
+constraints:
+  - 1 <= len(probs) <= 10^5, 0 <= p <= 1
+editorial_summary: Compare each probability against the threshold with >=, then count the positives.
+time_complexity: O(n)
+space_complexity: O(n)
+pitfalls:
+  - Using > instead of the specified >=

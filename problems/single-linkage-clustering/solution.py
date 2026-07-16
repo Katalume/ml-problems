@@ -1,6 +1,4 @@
-import json
 import math
-import sys
 
 def cluster(X, k):
     n = len(X)
@@ -25,5 +23,6 @@ def cluster(X, k):
             labels[point] = new_label
     return labels
 
-data = json.loads(sys.stdin.read())
-print(json.dumps(cluster(data["X"], data["k"])))
+def solve(payload):
+    data = payload
+    return cluster(data["X"], data["k"])

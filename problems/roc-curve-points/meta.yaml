@@ -1,0 +1,15 @@
+title: Compute the ROC Curve
+difficulty: Medium
+category: Model Evaluation
+tags: [metrics, classification, ranking]
+time_limit: 3
+memory_limit: 128000
+constraints:
+  - 2 <= n <= 5000, both classes present
+editorial_summary: Sort by score descending, sweep thresholds at each distinct score, and emit (FPR, TPR) points starting from (0, 0).
+editorial_approach: Sort samples by score descending; walk the list accumulating TP and FP counts, and after finishing each GROUP of equal scores append (FP/n_neg, TP/n_pos). Prepending (0, 0) gives the full curve exactly as sklearn's roc_curve (drop_intermediate=False, reversed order) would. Grouping equal scores - not emitting per sample - is what the tests check.
+time_complexity: O(n log n)
+space_complexity: O(n)
+pitfalls:
+  - Emitting a point per sample instead of per distinct score
+  - Dividing by the wrong class total

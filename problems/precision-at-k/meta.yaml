@@ -1,0 +1,15 @@
+title: Precision@K for Recommendations
+difficulty: Medium
+category: Model Evaluation
+tags: [ranking, recommender-systems, metrics]
+time_limit: 2
+memory_limit: 128000
+constraints:
+  - 1 <= k <= len(ranked) <= 10^4 per user, 1 <= users <= 200
+editorial_summary: Per user, the fraction of the top-k recommended items that are relevant; report per-user values and their mean.
+editorial_approach: Turn each user's relevant list into a set, slice the first k recommendations, count hits, divide by k (even when fewer than k items are relevant - the standard definition). The macro average is the mean of per-user precisions. All the subtlety is in NOT normalizing by min(k, relevant count).
+time_complexity: O(total recommendations)
+space_complexity: O(relevant items)
+pitfalls:
+  - Dividing by min(k, len(relevant)) instead of k
+  - Averaging hit counts instead of per-user precisions

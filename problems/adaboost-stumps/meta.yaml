@@ -1,0 +1,16 @@
+title: AdaBoost with Decision Stumps
+difficulty: Hard
+category: Supervised Learning
+tags: [boosting, ensembles, classification]
+time_limit: 8
+memory_limit: 256000
+constraints:
+  - 4 <= samples <= 300, 1 <= features <= 4, 1 <= rounds <= 10
+editorial_summary: Each round fits the weighted-error-minimizing stump (feature, midpoint threshold, polarity), assigns it alpha = 0.5 ln((1-e)/e), and reweights samples; the ensemble predicts by the sign of the alpha-weighted vote.
+editorial_approach: Stump h(x) = polarity if x[f] > t else -polarity. Search all (f, midpoint t, polarity in {+1, -1}) minimizing the weight-sum of mistakes; ties -> smaller f, then smaller t, then polarity +1 (scan +1 first with strict <). Guard alpha with eps = 1e-12 inside the log. Weight update w_i *= exp(-alpha * y_i * h(x_i)), then normalize to sum 1. Final prediction sign(sum alpha_r h_r(x)) with sign(0) = +1. Every tie rule matters - implement them exactly.
+time_complexity: O(rounds * features * n^2)
+space_complexity: O(n)
+pitfalls:
+  - Forgetting to renormalize weights each round
+  - Errors exactly 0 or 1 exploding the log without the epsilon guard
+  - sign(0) must be +1

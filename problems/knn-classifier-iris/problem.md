@@ -11,7 +11,7 @@ Deterministic rules:
 - Vote ties are resolved by choosing the **smallest** label.
 
 ## Input
-A JSON object on stdin: `{"X_train": [[float]], "y_train": [int], "X_test": [[float]], "k": int}`
+Your `solve(payload)` function receives: `{"X_train": [[float]], "y_train": [int], "X_test": [[float]], "k": int}`
 
 ## Output
 A JSON list with one predicted integer label per test point.

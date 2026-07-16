@@ -7,7 +7,7 @@ the test set; everything before them is the training set. Rows keep their
 relative order, and `X`/`y` stay aligned.
 
 ## Input
-A JSON object on stdin: `{"X": [[float]], "y": [int], "test_ratio": float}`
+Your `solve(payload)` function receives: `{"X": [[float]], "y": [int], "test_ratio": float}`
 
 ## Output
 A JSON object: `{"X_train": ..., "X_test": ..., "y_train": ..., "y_test": ...}`

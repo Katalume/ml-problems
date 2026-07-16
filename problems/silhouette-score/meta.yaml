@@ -1,0 +1,15 @@
+title: Silhouette Score for a Clustering
+difficulty: Medium
+category: Unsupervised Learning
+tags: [clustering, metrics, unsupervised]
+time_limit: 4
+memory_limit: 256000
+constraints:
+  - 2 <= clusters, every cluster has >= 2 points, n <= 300
+editorial_summary: Per point, a = mean intra-cluster distance (excluding itself), b = smallest mean distance to another cluster; silhouette = (b - a) / max(a, b); report the mean.
+editorial_approach: Precompute the distance matrix once. For each point average distances to its own cluster (excluding itself) and to each other cluster, take the minimum foreign average as b, apply (b - a) / max(a, b), and average over all points. Round only the final mean.
+time_complexity: O(n^2 * d)
+space_complexity: O(n^2)
+pitfalls:
+  - Including the point itself in its intra-cluster mean
+  - Rounding per-point silhouettes before averaging

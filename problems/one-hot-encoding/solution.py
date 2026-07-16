@@ -1,5 +1,3 @@
-import json
-import sys
 
 def one_hot(values):
     cats = sorted(set(values))
@@ -11,5 +9,6 @@ def one_hot(values):
         encoded.append(row)
     return {"categories": cats, "encoded": encoded}
 
-data = json.loads(sys.stdin.read())
-print(json.dumps(one_hot(data["values"])))
+def solve(payload):
+    data = payload
+    return one_hot(data["values"])

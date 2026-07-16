@@ -1,0 +1,15 @@
+title: Macro and Micro F1 for Multiclass
+difficulty: Medium
+category: Model Evaluation
+tags: [metrics, classification, imbalanced-data]
+time_limit: 3
+memory_limit: 128000
+constraints:
+  - 1 <= n <= 10^5, classes = 0..k-1 given explicitly
+editorial_summary: Per-class one-vs-rest TP/FP/FN feed macro (average of per-class F1s) and micro (F1 of pooled counts, which equals accuracy in single-label tasks).
+editorial_approach: For each class c: TP = both equal c, FP = predicted c but true differs, FN = true c but predicted differs. Per-class F1 uses the zero-guards. Macro averages the k per-class F1s (classes with no support contribute 0). Micro pools TP/FP/FN across classes first. Report both - their gap is the standard imbalance diagnostic.
+time_complexity: O(n + k)
+space_complexity: O(k)
+pitfalls:
+  - Skipping absent classes in the macro average instead of counting them as 0
+  - Expecting micro F1 to differ from accuracy (it cannot, single-label)

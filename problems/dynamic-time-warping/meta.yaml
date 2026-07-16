@@ -1,0 +1,15 @@
+title: Dynamic Time Warping Distance
+difficulty: Hard
+category: Data Preprocessing
+tags: [time-series, dynamic-programming, similarity]
+time_limit: 6
+memory_limit: 256000
+constraints:
+  - 1 <= len(a), len(b) <= 400
+editorial_summary: DP over the alignment grid - each cell adds the local |a_i - b_j| cost to the best of the three predecessor moves.
+editorial_approach: dp[i][j] = |a[i-1] - b[j-1]| + min(dp[i-1][j], dp[i][j-1], dp[i-1][j-1]) with dp[0][0] = 0 and infinity padding on row/column 0. Two rolling rows keep memory linear. DTW is the standard distance for series of different speeds - the classic speech and gesture matcher.
+time_complexity: O(len(a) * len(b))
+space_complexity: O(min(len(a), len(b)))
+pitfalls:
+  - Initializing row 0 / column 0 to zero instead of infinity
+  - Using squared cost when the contract says absolute difference

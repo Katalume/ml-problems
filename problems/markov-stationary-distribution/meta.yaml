@@ -1,0 +1,14 @@
+title: Stationary Distribution of a Markov Chain
+difficulty: Medium
+category: Supervised Learning
+tags: [probability, markov-chains, linear-algebra]
+time_limit: 3
+memory_limit: 128000
+constraints:
+  - 2 <= states <= 100, rows of P sum to 1
+editorial_summary: Repeatedly multiply the distribution by the transition matrix for a fixed number of steps from the uniform start.
+editorial_approach: pi_{t+1}[j] = sum_i pi_t[i] * P[i][j] - a row-vector times matrix product. A fixed iteration count from the uniform vector sidesteps convergence-detection differences entirely; the testcases use chains where the distribution has settled well within the budget.
+time_complexity: O(iters * n^2)
+space_complexity: O(n)
+pitfalls:
+  - Multiplying on the wrong side (P times pi instead of pi times P)

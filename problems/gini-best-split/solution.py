@@ -1,5 +1,3 @@
-import json
-import sys
 from collections import Counter
 
 def gini(counts, total):
@@ -31,5 +29,6 @@ def best_split(values, labels):
             best_g, best_t = score, t
     return {"threshold": round(best_t, 4), "gini": round(best_g, 4)}
 
-data = json.loads(sys.stdin.read())
-print(json.dumps(best_split(data["values"], data["labels"])))
+def solve(payload):
+    data = payload
+    return best_split(data["values"], data["labels"])

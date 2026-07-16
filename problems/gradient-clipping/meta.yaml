@@ -1,0 +1,13 @@
+title: Clip Gradients by Global Norm
+difficulty: Easy
+category: Supervised Learning
+tags: [optimization, neural-networks]
+time_limit: 2
+memory_limit: 128000
+constraints:
+  - 1 <= len(gradient) <= 10^5, max_norm > 0
+editorial_summary: If the L2 norm exceeds the cap, rescale the whole vector by max_norm / norm; otherwise return it unchanged.
+time_complexity: O(n)
+space_complexity: O(n)
+pitfalls:
+  - Clipping elementwise instead of rescaling the whole vector

@@ -8,7 +8,7 @@ Given the true binary labels and a model's predicted labels, compute:
 - `F1 = 2 * p * r / (p + r)` (0 if `p + r == 0`)
 
 ## Input
-A JSON object on stdin: `{"y_true": [int], "y_pred": [int]}` with 0/1 labels.
+Your `solve(payload)` function receives: `{"y_true": [int], "y_pred": [int]}` with 0/1 labels.
 
 ## Output
 A single JSON number - the F1 score rounded to 4 decimals.

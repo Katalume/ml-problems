@@ -1,0 +1,15 @@
+title: Stratified Train/Test Split
+difficulty: Medium
+category: Data Preprocessing
+tags: [preprocessing, evaluation, imbalanced-data]
+time_limit: 2
+memory_limit: 128000
+constraints:
+  - every class has at least 2 samples, 0 < test_ratio < 1
+editorial_summary: Per class (ascending), the LAST max(1, floor(count * ratio)) of its indices (in dataset order) go to test; outputs stay in ascending index order.
+editorial_approach: Group sample indices by class preserving dataset order. For each class independently apply the deterministic tail-split rule, then merge all train indices (sorted ascending) and all test indices (sorted ascending). Stratification means every class keeps roughly the same proportion in both partitions.
+time_complexity: O(n log n)
+space_complexity: O(n)
+pitfalls:
+  - Applying the ratio to the whole dataset instead of per class
+  - Emitting indices in per-class order instead of ascending

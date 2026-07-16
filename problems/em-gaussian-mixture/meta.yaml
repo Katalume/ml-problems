@@ -1,0 +1,16 @@
+title: EM for a Two-Component Gaussian Mixture
+difficulty: Hard
+category: Unsupervised Learning
+tags: [em, gmm, probability, clustering]
+time_limit: 6
+memory_limit: 256000
+constraints:
+  - 4 <= n <= 2000 one-dimensional points, 1 <= iterations <= 200
+editorial_summary: Alternate soft responsibilities (E-step) with weighted mean/variance/prior updates (M-step) from the given initialization, flooring variances at 1e-6.
+editorial_approach: E-step: r_i = pi_1 N(x_i | mu_1, var_1) / (pi_0 N(x_i|mu_0,var_0) + pi_1 N(x_i|mu_1,var_1)) - the responsibility of component 1. M-step: n_k = sum of responsibilities, mu_k = weighted mean, var_k = weighted mean of squared deviations from the NEW mean (floored at 1e-6), pi_k = n_k / n. Fixed initialization plus a fixed iteration count makes the trajectory exact. Density: N(x|mu,var) = exp(-(x-mu)^2 / (2 var)) / sqrt(2 pi var).
+time_complexity: O(iterations * n)
+space_complexity: O(n)
+pitfalls:
+  - Using the old means in the variance update
+  - Skipping the variance floor and dividing by ~0 on degenerate clusters
+  - Hard-assigning points instead of soft responsibilities

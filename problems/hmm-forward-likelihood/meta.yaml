@@ -1,0 +1,16 @@
+title: HMM Sequence Likelihood - the Forward Algorithm
+difficulty: Hard
+category: NLP
+tags: [hmm, dynamic-programming, probability]
+time_limit: 5
+memory_limit: 256000
+constraints:
+  - 2 <= states <= 20, 1 <= sequence <= 500, probabilities may be 0
+editorial_summary: Log-space forward recursion with logsumexp over previous states, summing (not maximizing) path probabilities.
+editorial_approach: Where Viterbi takes the max, forward takes the SUM - alpha[t][s] is the total probability of all state paths emitting the first t observations and ending in s. In log space the sum needs logsumexp: m + ln(sum(exp(v - m))) with m the max (and -inf handled: if every term is -inf the result is -inf). The final answer is logsumexp over the last column. Naive probability space underflows near t = 300 - that is the point of the exercise.
+time_complexity: O(T * S^2)
+space_complexity: O(S)
+pitfalls:
+  - Using max instead of sum (that computes Viterbi, not likelihood)
+  - Probability-space arithmetic underflowing on long sequences
+  - logsumexp of an all -inf column crashing

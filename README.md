@@ -29,10 +29,13 @@ See [SCHEMA.md](SCHEMA.md) for the full field reference.
 
 ## The execution contract
 
-Programs read **one JSON object from stdin** and print **one JSON value to
-stdout**. Floats are rounded to 4 decimal places. Solutions and starters use
-only the Python standard library (`json`, `math`, …) so the identical code runs
-on the server judge and the in-browser runner.
+Solutions define **`solve(payload)`** — `payload` is the parsed JSON input and
+the return value is the answer (JSON-serializable; floats rounded to 4
+decimals). This is the exact contract of the in-browser runner
+(`python-runner.worker.mjs`): no stdin/stdout, no `sys`, imports restricted to
+the sandbox allowlist (`json`, `math`, `re`, `collections`, `itertools`,
+`functools`, `heapq`, `bisect`, `random`, `statistics`, `string`, `decimal`,
+`fractions`). The validator enforces all of it.
 
 ## Testcase policy
 

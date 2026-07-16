@@ -1,0 +1,14 @@
+title: Equal-Width Feature Binning
+difficulty: Easy
+category: Data Preprocessing
+tags: [preprocessing, discretization]
+time_limit: 2
+memory_limit: 128000
+constraints:
+  - 1 <= len(values) <= 10^5, 1 <= bins <= 100
+editorial_summary: Split [min, max] into k equal intervals; assign by floor((v - min) / width) clamped to k - 1.
+time_complexity: O(n)
+space_complexity: O(n)
+pitfalls:
+  - The maximum value falling into a phantom k-th bin without the clamp
+  - Constant input (width 0) - everything goes to bin 0

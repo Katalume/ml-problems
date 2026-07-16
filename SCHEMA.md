@@ -50,7 +50,7 @@ Short task description (1–3 paragraphs).
 Shape of the JSON object on stdin.
 
 ## Output
-Exactly what to print (JSON, floats rounded to 4 decimals).
+The shape of solve()'s return value (floats rounded to 4 decimals).
 
 ## Example
 Input / output pair with a short explanation.
@@ -58,11 +58,15 @@ Input / output pair with a short explanation.
 
 ## starter.py / solution.py
 
-- Read stdin once: `data = json.loads(sys.stdin.read())`
-- Print one JSON value: `print(json.dumps(result))`
-- Round floats: `round(x, 4)` before dumping.
-- Standard library only; deterministic (no wall-clock, no unseeded randomness).
-- `solution.py` must pass every testcase — CI enforces this.
+- Define `solve(payload)` — `payload` is the parsed JSON input; return the
+  answer directly (JSON-serializable).
+- Round floats with `round(x, 4)` before returning.
+- No `sys`, no stdin/stdout, no `print`; imports limited to the runner
+  sandbox allowlist (json, math, re, collections, itertools, functools,
+  heapq, bisect, random, statistics, string, decimal, fractions).
+- Deterministic (no wall-clock, no unseeded randomness).
+- `solution.py` must pass every testcase under the runner's comparison
+  (JSON-parsed, 1e-6 float tolerance) — CI enforces this.
 
 ## testcases.json
 
@@ -70,8 +74,8 @@ JSON array. Each element:
 
 | Field | Required | Notes |
 |-------|----------|-------|
-| `input` | yes | Exact stdin string (JSON object, usually one line) |
-| `expectedOutput` | yes | Exact stdout string (trailing-whitespace-insensitive) |
+| `input` | yes | JSON string passed (parsed) to solve() as `payload` |
+| `expectedOutput` | yes | JSON string of the expected return value (1e-6 float tolerance) |
 | `isPublic` | no | `true` → shown as a sample in the arena (≥1 per problem) |
 | `explanation` | no | Shown next to public samples |
 

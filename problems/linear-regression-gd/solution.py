@@ -1,5 +1,3 @@
-import json
-import sys
 
 def fit(X, y, lr, epochs):
     w, b = 0.0, 0.0
@@ -15,5 +13,6 @@ def fit(X, y, lr, epochs):
         b -= lr * (2.0 / n) * db
     return {"b": round(b, 4), "w": round(w, 4)}
 
-data = json.loads(sys.stdin.read())
-print(json.dumps(fit(data["X"], data["y"], data["lr"], data["epochs"])))
+def solve(payload):
+    data = payload
+    return fit(data["X"], data["y"], data["lr"], data["epochs"])

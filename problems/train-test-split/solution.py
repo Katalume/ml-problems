@@ -1,6 +1,4 @@
-import json
 import math
-import sys
 
 def split(X, y, test_ratio):
     n = len(X)
@@ -13,5 +11,6 @@ def split(X, y, test_ratio):
         "y_test": y[cut:],
     }
 
-data = json.loads(sys.stdin.read())
-print(json.dumps(split(data["X"], data["y"], data["test_ratio"])))
+def solve(payload):
+    data = payload
+    return split(data["X"], data["y"], data["test_ratio"])

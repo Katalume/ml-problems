@@ -1,6 +1,4 @@
-import json
 import math
-import sys
 
 def standardize(X):
     rows, cols = len(X), len(X[0])
@@ -13,5 +11,6 @@ def standardize(X):
             out[r][c] = round((col[r] - mean) / std, 4) if std > 0 else 0.0
     return out
 
-data = json.loads(sys.stdin.read())
-print(json.dumps(standardize(data["X"])))
+def solve(payload):
+    data = payload
+    return standardize(data["X"])

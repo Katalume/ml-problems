@@ -1,0 +1,13 @@
+title: Hamming Distance Between Sequences
+difficulty: Easy
+category: Model Evaluation
+tags: [distance, similarity]
+time_limit: 2
+memory_limit: 128000
+constraints:
+  - 1 <= len(a) == len(b) <= 10^5
+editorial_summary: Count mismatching positions and optionally normalize by length.
+time_complexity: O(n)
+space_complexity: O(1)
+pitfalls:
+  - Comparing values after implicit type coercion

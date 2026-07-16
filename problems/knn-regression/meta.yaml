@@ -1,0 +1,15 @@
+title: K-Nearest-Neighbours Regression
+difficulty: Medium
+category: Supervised Learning
+tags: [knn, regression]
+time_limit: 3
+memory_limit: 128000
+constraints:
+  - 1 <= k <= len(X_train) <= 500, 1 <= d <= 8
+editorial_summary: Predict the mean target of the k nearest training points, with deterministic distance tie-breaking by training index.
+editorial_approach: Identical machinery to KNN classification, but the aggregation is a mean instead of a vote. Sort (distance, index) pairs - Python's stable sort plus the explicit index makes ties deterministic - take k, average their targets, round at the end.
+time_complexity: O(m * n log n)
+space_complexity: O(n)
+pitfalls:
+  - Averaging labels selected with unstable distance ties
+  - Rounding neighbour targets before the mean

@@ -6,7 +6,7 @@ divide by the column's **population** standard deviation (`ddof = 0`). If a
 column is constant (standard deviation 0), output 0.0 for every entry in it.
 
 ## Input
-A JSON object on stdin: `{"X": [[float]]}` (row-major matrix).
+Your `solve(payload)` function receives: `{"X": [[float]]}` (row-major matrix).
 
 ## Output
 The standardized matrix as JSON, every value rounded to 4 decimals.

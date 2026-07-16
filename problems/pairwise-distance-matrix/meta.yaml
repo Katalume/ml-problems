@@ -1,0 +1,13 @@
+title: Pairwise Euclidean Distance Matrix
+difficulty: Easy
+category: Data Preprocessing
+tags: [distance, linear-algebra, knn]
+time_limit: 3
+memory_limit: 256000
+constraints:
+  - 1 <= n <= 200, 1 <= d <= 10
+editorial_summary: Fill an n x n symmetric matrix with Euclidean distances; the diagonal is zero.
+time_complexity: O(n^2 * d)
+space_complexity: O(n^2)
+pitfalls:
+  - Rounding inside the accumulation instead of at the end

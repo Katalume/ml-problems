@@ -1,0 +1,15 @@
+title: Numerical Gradient Checking
+difficulty: Medium
+category: Supervised Learning
+tags: [optimization, calculus, debugging]
+time_limit: 3
+memory_limit: 128000
+constraints:
+  - 1 <= dims <= 50, h = 1e-5
+editorial_summary: Central differences (f(x+h) - f(x-h)) / 2h per coordinate on a quadratic, compared against the analytic gradient by max absolute difference.
+editorial_approach: The function is the quadratic f(x) = 0.5 x^T A x + b^T x with symmetric A, whose true gradient is A x + b. Perturb one coordinate at a time, evaluate the full function twice, divide by 2h. Report both gradients (rounded to 4 decimals) and the max abs difference rounded to 6 - tiny but nonzero, which is the whole lesson of gradient checking.
+time_complexity: O(d^2) per function eval, O(d^3) total
+space_complexity: O(d)
+pitfalls:
+  - Forward differences (f(x+h) - f(x)) / h - an order of magnitude less accurate
+  - Perturbing the vector without restoring it

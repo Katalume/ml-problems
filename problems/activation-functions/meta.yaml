@@ -1,0 +1,13 @@
+title: Neural Network Activation Functions
+difficulty: Easy
+category: Supervised Learning
+tags: [activations, neural-networks]
+time_limit: 2
+memory_limit: 128000
+constraints:
+  - 1 <= len(x) <= 10^4, |x| <= 500
+editorial_summary: Apply ReLU, stable sigmoid, and tanh elementwise, rounding each output.
+time_complexity: O(n)
+space_complexity: O(n)
+pitfalls:
+  - exp overflow in sigmoid for very negative inputs (use the sign-split form)

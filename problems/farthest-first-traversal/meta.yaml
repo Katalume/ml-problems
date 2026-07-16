@@ -1,0 +1,15 @@
+title: Farthest-First Traversal for Centroid Seeding
+difficulty: Medium
+category: Unsupervised Learning
+tags: [clustering, kmeans, initialization]
+time_limit: 3
+memory_limit: 128000
+constraints:
+  - k <= n <= 1000, 1 <= d <= 6
+editorial_summary: Start from a given point and greedily pick the point farthest from the chosen set, tie-breaking by index.
+editorial_approach: Maintain for every point its distance to the nearest chosen centre; each round pick the point maximizing that distance (ties -> smallest index, via strict > scan), then relax the array with the new centre. This is the 2-approximation for k-center and the deterministic cousin of k-means++ seeding.
+time_complexity: O(n * k * d)
+space_complexity: O(n)
+pitfalls:
+  - Recomputing all pairwise distances every round instead of relaxing
+  - >= instead of > when scanning (breaks the tie rule)

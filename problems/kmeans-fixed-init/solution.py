@@ -1,6 +1,4 @@
-import json
 import math
-import sys
 
 def nearest(point, centroids):
     best, best_d = 0, float("inf")
@@ -28,5 +26,6 @@ def kmeans(X, centroids, iterations):
     labels = [nearest(p, centroids) for p in X]
     return {"centroids": [[round(v, 4) for v in c] for c in centroids], "labels": labels}
 
-data = json.loads(sys.stdin.read())
-print(json.dumps(kmeans(data["X"], data["initial_centroids"], data["iterations"])))
+def solve(payload):
+    data = payload
+    return kmeans(data["X"], data["initial_centroids"], data["iterations"])

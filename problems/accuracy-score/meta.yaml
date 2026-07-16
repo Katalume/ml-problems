@@ -1,0 +1,13 @@
+title: Multiclass Accuracy
+difficulty: Easy
+category: Model Evaluation
+tags: [metrics, classification]
+time_limit: 2
+memory_limit: 128000
+constraints:
+  - 1 <= len(y_true) == len(y_pred) <= 10^5
+editorial_summary: Accuracy is the fraction of exact label matches - one zip pass and a division.
+time_complexity: O(n)
+space_complexity: O(1)
+pitfalls:
+  - Rounding before dividing

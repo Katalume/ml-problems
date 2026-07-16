@@ -1,0 +1,15 @@
+title: Apriori - Mining Frequent Itemsets
+difficulty: Hard
+category: Unsupervised Learning
+tags: [data-mining, association-rules, apriori]
+time_limit: 6
+memory_limit: 256000
+constraints:
+  - 1 <= transactions <= 300, items are strings, min_support >= 1
+editorial_summary: Level-wise search - join frequent (k-1)-itemsets sharing a prefix, prune candidates with an infrequent subset, count support, repeat until empty.
+editorial_approach: Represent itemsets as sorted tuples. L1 = frequent single items. Candidates for level k join two frequent (k-1)-sets agreeing on the first k-2 items; the apriori PRUNE discards any candidate with an infrequent (k-1)-subset before counting - that pruning is the whole trick. Output every frequent itemset with its support count, ordered by (size, lexicographic items).
+time_complexity: O(levels * candidates * transactions)
+space_complexity: O(frequent itemsets)
+pitfalls:
+  - Skipping the subset-pruning step (still correct, but the tests also check candidates are counted correctly - the naive powerset version times out on wide transactions)
+  - Output ordering

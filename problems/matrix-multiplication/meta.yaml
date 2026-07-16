@@ -1,0 +1,13 @@
+title: Matrix Multiplication from Scratch
+difficulty: Easy
+category: Data Preprocessing
+tags: [linear-algebra, numpy]
+time_limit: 3
+memory_limit: 256000
+constraints:
+  - 1 <= dimensions <= 120
+editorial_summary: Triple loop with the inner accumulation kept in full precision, rounded only at the end.
+time_complexity: O(n * m * p)
+space_complexity: O(n * p)
+pitfalls:
+  - Indexing (i, k) x (k, j) the wrong way round

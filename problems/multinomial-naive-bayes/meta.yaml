@@ -1,0 +1,15 @@
+title: Multinomial Naive Bayes for Text
+difficulty: Medium
+category: NLP
+tags: [naive-bayes, nlp, classification]
+time_limit: 3
+memory_limit: 128000
+constraints:
+  - 2 <= train docs <= 500, 1 <= classes <= 5, vocab <= 2000
+editorial_summary: Log priors plus Laplace-smoothed log word likelihoods, argmax with smallest-class tie-breaking.
+editorial_approach: Fit: per class, total word counts per vocabulary term. Predict: score(c) = ln(prior_c) + sum over doc tokens of ln((count(term, c) + 1) / (total_c + V)), where V is vocabulary size (all distinct training tokens). Unknown test tokens are skipped entirely. Strict > comparison while scanning classes in ascending order gives the tie rule for free.
+time_complexity: O(total tokens)
+space_complexity: O(k * V)
+pitfalls:
+  - Forgetting +V in the smoothing denominator
+  - Scoring unknown test-time tokens instead of skipping them

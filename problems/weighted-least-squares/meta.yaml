@@ -1,0 +1,15 @@
+title: Weighted Least Squares Regression
+difficulty: Medium
+category: Supervised Learning
+tags: [regression, linear-algebra]
+time_limit: 3
+memory_limit: 128000
+constraints:
+  - 2 <= samples <= 300, 1 <= features <= 5, weights > 0
+editorial_summary: Solve (Z^T W Z) beta = Z^T W y with a bias column and Gaussian elimination with partial pivoting.
+editorial_approach: Sample weights let you trust some observations more. Weighted normal equations: A[a][b] = sum_i w_i * Z[i][a] * Z[i][b], rhs[a] = sum_i w_i * Z[i][a] * y_i, where Z is X with a leading ones column. Solve the (d+1)-dim system with partial pivoting and round.
+time_complexity: O(n * d^2 + d^3)
+space_complexity: O(d^2)
+pitfalls:
+  - Forgetting the weights on the right-hand side too
+  - No pivoting on small diagonals
