@@ -1,0 +1,13 @@
+title: Complete-Linkage Agglomerative Clustering
+difficulty: Medium
+category: Unsupervised Learning
+tags: [clustering, hierarchical]
+time_limit: 3
+memory_limit: 128000
+editorial_summary: Same agglomerative loop as single linkage with max instead of min linkage.
+editorial_approach: Complete linkage refuses to chain: a merge is only as good as its worst pair, so long straggly clusters that single linkage loves get broken up here.
+time_complexity: O(n^3)
+space_complexity: O(n^2)
+pitfalls:
+  - Using min pairwise distance (that is single linkage)
+  - Tie and renumbering rules

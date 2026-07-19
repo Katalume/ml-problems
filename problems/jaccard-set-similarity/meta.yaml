@@ -1,0 +1,13 @@
+title: Jaccard Similarity of Sets
+difficulty: Easy
+category: NLP
+tags: [similarity, sets, nlp]
+time_limit: 3
+memory_limit: 128000
+editorial_summary: Set intersection size over union size with the empty-empty convention.
+editorial_approach: Duplicates inside one list vanish under the set view; the score is 1 exactly when the sets are equal and 0 when disjoint.
+time_complexity: O(n+m)
+space_complexity: O(n+m)
+pitfalls:
+  - Forgetting to dedupe the inputs
+  - Empty-union convention

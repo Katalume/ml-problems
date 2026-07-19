@@ -1,0 +1,13 @@
+title: Matrix Transpose and Trace
+difficulty: Easy
+category: Data Preprocessing
+tags: [linear-algebra, numpy]
+time_limit: 3
+memory_limit: 128000
+editorial_summary: Swap indices for the transpose; sum A[i][i] when square.
+editorial_approach: Row i of A becomes column i of A^T. The trace only exists for square matrices - it equals the sum of eigenvalues, one of the most-used identities in ML math.
+time_complexity: O(mn)
+space_complexity: O(mn)
+pitfalls:
+  - Building the transpose with the wrong dimensions
+  - Returning a trace for non-square input

@@ -1,0 +1,13 @@
+title: Specificity and Negative Predictive Value
+difficulty: Easy
+category: Model Evaluation
+tags: [metrics, classification]
+time_limit: 3
+memory_limit: 128000
+editorial_summary: Count TN/FP/FN once; two guarded ratios.
+editorial_approach: Specificity is the mirror of recall for class 0, NPV the mirror of precision - together with precision/recall they complete the 2x2 confusion picture.
+time_complexity: O(n)
+space_complexity: O(1)
+pitfalls:
+  - Swapping FP and FN in the denominators
+  - Missing the zero guards

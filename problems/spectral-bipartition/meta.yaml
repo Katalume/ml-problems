@@ -1,0 +1,13 @@
+title: Spectral Graph Bipartition
+difficulty: Hard
+category: Unsupervised Learning
+tags: [spectral-clustering, graphs, linear-algebra]
+time_limit: 6
+memory_limit: 128000
+editorial_summary: Power iteration on the spectrally shifted Laplacian with mean-deflation.
+editorial_approach: Subtracting the mean each iteration projects out the all-ones eigenvector (eigenvalue 0), so the iteration converges to the SECOND-smallest eigenvector of L - whose sign pattern famously approximates the minimum balanced cut.
+time_complexity: O(iters n^2)
+space_complexity: O(n^2)
+pitfalls:
+  - Deflate (subtract mean) BEFORE normalizing, every iteration
+  - Cut counts each crossing edge once

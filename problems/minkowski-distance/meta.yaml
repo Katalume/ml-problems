@@ -1,0 +1,13 @@
+title: Minkowski Distance
+difficulty: Easy
+category: Data Preprocessing
+tags: [distance, knn]
+time_limit: 3
+memory_limit: 128000
+editorial_summary: Accumulate |diff|^p, take the p-th root.
+editorial_approach: One formula, a family of geometries: the unit ball morphs from a diamond (p=1) through a circle (p=2) toward a square as p grows.
+time_complexity: O(n)
+space_complexity: O(1)
+pitfalls:
+  - Forgetting the 1/p root
+  - Absolute value before the power (odd p with negatives)

@@ -1,0 +1,13 @@
+title: Gini Impurity of a Node
+difficulty: Easy
+category: Supervised Learning
+tags: [decision-trees, gini]
+time_limit: 3
+memory_limit: 128000
+editorial_summary: Class frequencies once, two impurity formulas.
+editorial_approach: Gini and entropy nearly always pick the same split - Gini is cheaper (no log) which is why CART defaults to it, while ID3/C4.5 use entropy. Knowing both formulas cold is an interview staple.
+time_complexity: O(n)
+space_complexity: O(k)
+pitfalls:
+  - log of zero probability
+  - Frequencies over the wrong total

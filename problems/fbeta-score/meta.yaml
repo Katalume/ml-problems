@@ -1,0 +1,13 @@
+title: F-Beta Score
+difficulty: Medium
+category: Model Evaluation
+tags: [metrics, classification]
+time_limit: 3
+memory_limit: 128000
+editorial_summary: One P/R computation, reused across betas.
+editorial_approach: Beta is the exchange rate: F2 treats recall as 4x (beta squared) more important than precision. Watching the same P/R pair produce 0.71, 0.5 and 0.38 across betas makes the trade-off visceral.
+time_complexity: O(n + b)
+space_complexity: O(1)
+pitfalls:
+  - beta SQUARED in both numerator weight and denominator
+  - Zero-denominator guards at two levels

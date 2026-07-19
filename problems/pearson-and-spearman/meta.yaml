@@ -1,0 +1,13 @@
+title: Pearson and Spearman Correlation
+difficulty: Medium
+category: Model Evaluation
+tags: [statistics, correlation]
+time_limit: 3
+memory_limit: 128000
+editorial_summary: Pearson from centered dot products; Spearman = Pearson on average ranks.
+editorial_approach: The example makes the difference vivid: y = x^2 on positive x is perfectly monotonic (Spearman 1.0) but not perfectly linear (Pearson < 1). Average ranks keep ties from biasing the rank correlation.
+time_complexity: O(n log n)
+space_complexity: O(n)
+pitfalls:
+  - Ties need AVERAGE ranks, not first-come ranks
+  - Population vs sample normalization cancels - but only if consistent

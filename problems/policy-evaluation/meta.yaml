@@ -1,0 +1,13 @@
+title: Iterative Policy Evaluation
+difficulty: Hard
+category: Supervised Learning
+tags: [reinforcement-learning, dynamic-programming, mdp]
+time_limit: 3
+memory_limit: 128000
+editorial_summary: Synchronous fixed-point iteration on the Bellman expectation equation.
+editorial_approach: Each sweep is a contraction with factor gamma, so values converge geometrically to the unique fixed point - the numerical heart of dynamic-programming RL and the E-step of policy iteration.
+time_complexity: O(sweeps S^2)
+space_complexity: O(S)
+pitfalls:
+  - Synchronous: all updates read the previous sweep's V
+  - The policy fixes ONE action per state - no max

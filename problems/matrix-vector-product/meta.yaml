@@ -1,0 +1,13 @@
+title: Matrix-Vector Product
+difficulty: Easy
+category: Data Preprocessing
+tags: [linear-algebra, numpy]
+time_limit: 3
+memory_limit: 128000
+editorial_summary: One dot product per row.
+editorial_approach: y_i is the dot product of row i with x - m dot products of length n, the mn multiply-adds that hardware vendors spend billions accelerating.
+time_complexity: O(mn)
+space_complexity: O(m)
+pitfalls:
+  - Iterating columns as rows
+  - Rounding inside the accumulation

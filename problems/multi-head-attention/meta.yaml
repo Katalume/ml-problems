@@ -1,0 +1,13 @@
+title: Multi-Head Attention with Output Projection
+difficulty: Hard
+category: NLP
+tags: [transformers, attention, neural-networks]
+time_limit: 3
+memory_limit: 128000
+editorial_summary: Independent scaled-dot attentions, concatenation, one linear mix.
+editorial_approach: Heads attend to DIFFERENT things (position, syntax, coreference in real models) precisely because each gets its own projected subspace; W_o is where their findings are recombined into one representation.
+time_complexity: O(H n m d)
+space_complexity: O(n H d)
+pitfalls:
+  - Concatenation order = head order
+  - W_o multiplies the CONCATENATED matrix

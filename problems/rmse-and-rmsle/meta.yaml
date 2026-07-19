@@ -1,0 +1,13 @@
+title: RMSE and RMSLE
+difficulty: Easy
+category: Model Evaluation
+tags: [metrics, regression]
+time_limit: 3
+memory_limit: 128000
+editorial_summary: Two accumulators over one zip pass, square roots at the end.
+editorial_approach: RMSLE is just RMSE applied to log1p-transformed values, which is why over-prediction and under-prediction of large targets cost about the same relative amount.
+time_complexity: O(n)
+space_complexity: O(1)
+pitfalls:
+  - Applying log to raw zero targets instead of log1p
+  - Rounding before the square root

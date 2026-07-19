@@ -1,0 +1,13 @@
+title: Early Stopping Detector
+difficulty: Medium
+category: Model Evaluation
+tags: [training, evaluation, neural-networks]
+time_limit: 3
+memory_limit: 128000
+editorial_summary: A running best with a strict improvement margin and a patience counter.
+editorial_approach: min_delta prevents micro-improvements (0.7900 to 0.7899) from resetting patience forever - the example shows 0.8 to 0.79 NOT counting as improvement under delta 0.05, so stopping fires early.
+time_complexity: O(n)
+space_complexity: O(1)
+pitfalls:
+  - Strict < against best - min_delta
+  - Stop epoch is where the counter HITS patience

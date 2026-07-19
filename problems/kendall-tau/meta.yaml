@@ -1,0 +1,13 @@
+title: Kendall Tau Rank Correlation
+difficulty: Medium
+category: Model Evaluation
+tags: [statistics, ranking, correlation]
+time_limit: 3
+memory_limit: 128000
+editorial_summary: Count sign agreements over all O(n^2) pairs.
+editorial_approach: Tau has a direct probabilistic reading: the probability a random pair is ordered the same in both rankings, minus the probability it is not - which is why recommender papers often prefer it to Spearman.
+time_complexity: O(n^2)
+space_complexity: O(1)
+pitfalls:
+  - Dividing by the wrong pair count
+  - Sign handling when differences are negative

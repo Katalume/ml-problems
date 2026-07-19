@@ -1,0 +1,13 @@
+title: Bootstrap Confidence Interval
+difficulty: Medium
+category: Model Evaluation
+tags: [statistics, resampling, random]
+time_limit: 3
+memory_limit: 128000
+editorial_summary: Seeded index resampling, then percentiles of the statistic's distribution.
+editorial_approach: The exact draw protocol (randrange per position, in order) makes the whole distribution reproducible - the same discipline production experiments need for auditable CIs.
+time_complexity: O(n_boot n)
+space_complexity: O(n_boot)
+pitfalls:
+  - Sampling without replacement (that is permutation, not bootstrap)
+  - Different draw order breaks reproducibility

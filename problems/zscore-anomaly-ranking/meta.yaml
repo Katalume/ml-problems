@@ -1,0 +1,13 @@
+title: Z-Score Anomaly Ranking
+difficulty: Medium
+category: Unsupervised Learning
+tags: [anomaly-detection, statistics]
+time_limit: 3
+memory_limit: 128000
+editorial_summary: Standardize once, sort indices by (-|z|, index), slice.
+editorial_approach: Signed z-scores in the output preserve WHICH direction the anomaly went - a detail dashboards need that a plain magnitude ranking throws away.
+time_complexity: O(n log n)
+space_complexity: O(n)
+pitfalls:
+  - Sample vs population std changes every score
+  - Tie order on equal |z|

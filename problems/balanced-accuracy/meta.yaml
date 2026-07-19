@@ -1,0 +1,13 @@
+title: Balanced Accuracy
+difficulty: Easy
+category: Model Evaluation
+tags: [metrics, classification, imbalanced-data]
+time_limit: 3
+memory_limit: 128000
+editorial_summary: Average the recalls of the two classes.
+editorial_approach: TPR = TP/(TP+FN), TNR = TN/(TN+FP); the mean weighs both classes equally regardless of their frequency, so majority-class dumping scores only about 0.5.
+time_complexity: O(n)
+space_complexity: O(1)
+pitfalls:
+  - Averaging precision instead of recall
+  - Zero-sample class guard

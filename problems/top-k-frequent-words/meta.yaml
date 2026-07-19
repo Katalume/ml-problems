@@ -1,0 +1,13 @@
+title: Top-K Frequent Words
+difficulty: Easy
+category: NLP
+tags: [nlp, text, feature-engineering]
+time_limit: 3
+memory_limit: 128000
+editorial_summary: Count with a dict, sort by (-count, word), slice k.
+editorial_approach: The alphabetical tie-break makes the output deterministic - exactly the discipline real tokenizer vocabularies need for reproducible builds.
+time_complexity: O(n log n)
+space_complexity: O(n)
+pitfalls:
+  - Unstable ordering on tied counts
+  - Splitting only on spaces (punctuation sticks to words)

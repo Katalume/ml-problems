@@ -1,0 +1,13 @@
+title: Rare Category Grouping
+difficulty: Easy
+category: Data Preprocessing
+tags: [feature-engineering, preprocessing]
+time_limit: 3
+memory_limit: 128000
+editorial_summary: Count, build the rare set, map through it.
+editorial_approach: The strict < threshold means a category appearing exactly min_count times SURVIVES - off-by-one here silently changes feature spaces between training and serving.
+time_complexity: O(n)
+space_complexity: O(k)
+pitfalls:
+  - Using <= instead of < at the threshold
+  - Unsorted grouped list is non-deterministic

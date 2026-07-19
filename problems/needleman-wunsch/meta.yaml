@@ -1,0 +1,13 @@
+title: Needleman-Wunsch Global Alignment
+difficulty: Hard
+category: NLP
+tags: [dynamic-programming, alignment, bioinformatics]
+time_limit: 3
+memory_limit: 128000
+editorial_summary: Classic three-way DP with a deterministic traceback priority.
+editorial_approach: The traceback priority is what makes ONE canonical alignment out of the many optimal ones - production aligners document exactly such a rule for reproducibility.
+time_complexity: O(mn)
+space_complexity: O(mn)
+pitfalls:
+  - Gap penalties in row/column 0
+  - Traceback tie order diag > up > left

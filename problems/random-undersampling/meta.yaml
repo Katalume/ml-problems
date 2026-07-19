@@ -1,0 +1,13 @@
+title: Random Undersampling for Class Balance
+difficulty: Medium
+category: Data Preprocessing
+tags: [imbalanced-data, sampling, random]
+time_limit: 3
+memory_limit: 128000
+editorial_summary: Group indices per class, sample majority classes down to the minority size.
+editorial_approach: Processing classes in ascending order with one rng.sample each is what makes the draw reproducible; sorting the kept indices keeps the output canonical.
+time_complexity: O(n)
+space_complexity: O(n)
+pitfalls:
+  - Sampling the minority class too
+  - Class processing order changes the RNG stream

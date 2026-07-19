@@ -1,0 +1,13 @@
+title: Nearest Centroid Classifier
+difficulty: Medium
+category: Supervised Learning
+tags: [classification, clustering]
+time_limit: 3
+memory_limit: 128000
+editorial_summary: Average per class, then nearest-mean assignment with a smallest-label tie rule.
+editorial_approach: Training is a single averaging pass - no iterations - yet on well-separated classes it rivals far heavier models; it is also exactly k-means with known labels.
+time_complexity: O(n d + m k d)
+space_complexity: O(k d)
+pitfalls:
+  - Ties must go to the smaller label (scan labels in sorted order with strict <)
+  - Centroid of the wrong axis

@@ -1,0 +1,164 @@
+[
+ {
+  "input": "{\"a\":\"AAXTTT\",\"b\":\"CCTTTG\"}",
+  "expectedOutput": "{\"score\":6,\"end\":[6,5]}",
+  "isPublic": true
+ },
+ {
+  "input": "{\"a\":\"TG\",\"b\":\"CGGAAT\"}",
+  "expectedOutput": "{\"score\":2,\"end\":[1,6]}",
+  "isPublic": true
+ },
+ {
+  "input": "{\"a\":\"TCGACG\",\"b\":\"AA\"}",
+  "expectedOutput": "{\"score\":2,\"end\":[4,1]}"
+ },
+ {
+  "input": "{\"a\":\"CCACGTCGTCTCTAC\",\"b\":\"CTC\"}",
+  "expectedOutput": "{\"score\":6,\"end\":[12,3]}"
+ },
+ {
+  "input": "{\"a\":\"CAGATA\",\"b\":\"TCGCG\"}",
+  "expectedOutput": "{\"score\":2,\"end\":[1,2]}"
+ },
+ {
+  "input": "{\"a\":\"ACCCT\",\"b\":\"CGAGTGGGAC\"}",
+  "expectedOutput": "{\"score\":4,\"end\":[2,10]}"
+ },
+ {
+  "input": "{\"a\":\"GTG\",\"b\":\"TGAGCCATGG\"}",
+  "expectedOutput": "{\"score\":4,\"end\":[3,2]}"
+ },
+ {
+  "input": "{\"a\":\"ATCACTGGTA\",\"b\":\"CGCTGGCTTGTTC\"}",
+  "expectedOutput": "{\"score\":9,\"end\":[8,6]}"
+ },
+ {
+  "input": "{\"a\":\"TTGCGACGGTGTC\",\"b\":\"CATCTTGGTG\"}",
+  "expectedOutput": "{\"score\":8,\"end\":[11,10]}"
+ },
+ {
+  "input": "{\"a\":\"CATGGCGACAGTGGA\",\"b\":\"GGGCACTGTCACAAG\"}",
+  "expectedOutput": "{\"score\":11,\"end\":[10,13]}"
+ },
+ {
+  "input": "{\"a\":\"GAC\",\"b\":\"ATATC\"}",
+  "expectedOutput": "{\"score\":2,\"end\":[2,1]}"
+ },
+ {
+  "input": "{\"a\":\"GACGCGTGAGC\",\"b\":\"TCAAA\"}",
+  "expectedOutput": "{\"score\":3,\"end\":[9,3]}"
+ },
+ {
+  "input": "{\"a\":\"ACTACCTTCTTATT\",\"b\":\"AT\"}",
+  "expectedOutput": "{\"score\":4,\"end\":[13,2]}"
+ },
+ {
+  "input": "{\"a\":\"AAC\",\"b\":\"GGA\"}",
+  "expectedOutput": "{\"score\":2,\"end\":[1,3]}"
+ },
+ {
+  "input": "{\"a\":\"ATTGAATCCACC\",\"b\":\"TATTAA\"}",
+  "expectedOutput": "{\"score\":8,\"end\":[6,6]}"
+ },
+ {
+  "input": "{\"a\":\"TTGATGCGCGGCG\",\"b\":\"TA\"}",
+  "expectedOutput": "{\"score\":2,\"end\":[1,1]}"
+ },
+ {
+  "input": "{\"a\":\"CAGATGC\",\"b\":\"GGCGCGTC\"}",
+  "expectedOutput": "{\"score\":4,\"end\":[7,3]}"
+ },
+ {
+  "input": "{\"a\":\"CTTTCTAGAGAA\",\"b\":\"CGGGGGCACT\"}",
+  "expectedOutput": "{\"score\":4,\"end\":[2,10]}"
+ },
+ {
+  "input": "{\"a\":\"TGAGTCGGC\",\"b\":\"CTCGGCAAACTTGA\"}",
+  "expectedOutput": "{\"score\":10,\"end\":[9,6]}"
+ },
+ {
+  "input": "{\"a\":\"GTCA\",\"b\":\"ACACTTCCGATACAG\"}",
+  "expectedOutput": "{\"score\":4,\"end\":[3,7]}"
+ },
+ {
+  "input": "{\"a\":\"CCATTAC\",\"b\":\"TT\"}",
+  "expectedOutput": "{\"score\":4,\"end\":[5,2]}"
+ },
+ {
+  "input": "{\"a\":\"ATGACCCACAGC\",\"b\":\"GAGATTCT\"}",
+  "expectedOutput": "{\"score\":4,\"end\":[2,5]}"
+ },
+ {
+  "input": "{\"a\":\"TAATTGA\",\"b\":\"TCAGGGGT\"}",
+  "expectedOutput": "{\"score\":3,\"end\":[3,3]}"
+ },
+ {
+  "input": "{\"a\":\"CCAGATGC\",\"b\":\"TAATCGAAGG\"}",
+  "expectedOutput": "{\"score\":5,\"end\":[7,9]}"
+ },
+ {
+  "input": "{\"a\":\"TCCTGC\",\"b\":\"AAGACTTGGAA\"}",
+  "expectedOutput": "{\"score\":5,\"end\":[5,8]}"
+ },
+ {
+  "input": "{\"a\":\"AGCCTGTC\",\"b\":\"TTA\"}",
+  "expectedOutput": "{\"score\":2,\"end\":[1,3]}"
+ },
+ {
+  "input": "{\"a\":\"CTGCG\",\"b\":\"ACAATG\"}",
+  "expectedOutput": "{\"score\":4,\"end\":[3,6]}"
+ },
+ {
+  "input": "{\"a\":\"CGCAGCATTAAGCA\",\"b\":\"CGAACCAC\"}",
+  "expectedOutput": "{\"score\":8,\"end\":[7,7]}"
+ },
+ {
+  "input": "{\"a\":\"ATG\",\"b\":\"CGA\"}",
+  "expectedOutput": "{\"score\":2,\"end\":[1,3]}"
+ },
+ {
+  "input": "{\"a\":\"GATGCTT\",\"b\":\"CATAC\"}",
+  "expectedOutput": "{\"score\":5,\"end\":[5,5]}"
+ },
+ {
+  "input": "{\"a\":\"TGGCCCTCAGT\",\"b\":\"AAGTCAAAAGTT\"}",
+  "expectedOutput": "{\"score\":6,\"end\":[9,6]}"
+ },
+ {
+  "input": "{\"a\":\"TATATAGCCAGATT\",\"b\":\"GT\"}",
+  "expectedOutput": "{\"score\":2,\"end\":[1,2]}"
+ },
+ {
+  "input": "{\"a\":\"AAGGAAC\",\"b\":\"AATCGAAATCTA\"}",
+  "expectedOutput": "{\"score\":7,\"end\":[6,7]}"
+ },
+ {
+  "input": "{\"a\":\"CGCGTATGTGA\",\"b\":\"AAAAGAAT\"}",
+  "expectedOutput": "{\"score\":5,\"end\":[7,8]}"
+ },
+ {
+  "input": "{\"a\":\"CTC\",\"b\":\"TACCCC\"}",
+  "expectedOutput": "{\"score\":3,\"end\":[3,5]}"
+ },
+ {
+  "input": "{\"a\":\"GAGTAGA\",\"b\":\"CCGTTCA\"}",
+  "expectedOutput": "{\"score\":4,\"end\":[4,4]}"
+ },
+ {
+  "input": "{\"a\":\"CGTTTCTGTGCC\",\"b\":\"TG\"}",
+  "expectedOutput": "{\"score\":4,\"end\":[8,2]}"
+ },
+ {
+  "input": "{\"a\":\"TGCTAGT\",\"b\":\"GGTTGTCGTT\"}",
+  "expectedOutput": "{\"score\":7,\"end\":[7,9]}"
+ },
+ {
+  "input": "{\"a\":\"ACCGGAATTA\",\"b\":\"ACTTGTCAAA\"}",
+  "expectedOutput": "{\"score\":5,\"end\":[9,4]}"
+ },
+ {
+  "input": "{\"a\":\"GT\",\"b\":\"ATGGTTAAT\"}",
+  "expectedOutput": "{\"score\":4,\"end\":[2,5]}"
+ }
+]

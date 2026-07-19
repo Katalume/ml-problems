@@ -1,0 +1,13 @@
+title: Q-Learning Table Updates
+difficulty: Hard
+category: Supervised Learning
+tags: [reinforcement-learning, q-learning]
+time_limit: 3
+memory_limit: 128000
+editorial_summary: The temporal-difference update applied sequentially, then a greedy readout.
+editorial_approach: Watch value propagate backwards: the third transition's target already includes the 10-reward discovered by the second - bootstrapping in action, the property that makes TD methods learn before an episode even ends.
+time_complexity: O(len(transitions) * n_actions)
+space_complexity: O(SA)
+pitfalls:
+  - done cuts off the bootstrap term entirely
+  - Updates are sequential - order changes everything

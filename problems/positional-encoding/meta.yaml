@@ -1,0 +1,13 @@
+title: Sinusoidal Positional Encoding
+difficulty: Medium
+category: NLP
+tags: [transformers, nlp, neural-networks]
+time_limit: 3
+memory_limit: 128000
+editorial_summary: Interleaved sin/cos at geometrically spaced frequencies.
+editorial_approach: Each pair of dimensions rotates at its own wavelength (from 2pi up to 20000pi), letting the model express relative offsets as phase differences - the reason PE(pos+k) is a linear function of PE(pos).
+time_complexity: O(n d)
+space_complexity: O(n d)
+pitfalls:
+  - Exponent uses 2i/d_model even for the cos twin
+  - Row 0 must be [0, 1, 0, 1, ...]

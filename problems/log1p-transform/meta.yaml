@@ -1,0 +1,13 @@
+title: Log1p Transform for Skewed Features
+difficulty: Easy
+category: Data Preprocessing
+tags: [preprocessing, feature-engineering]
+time_limit: 3
+memory_limit: 128000
+editorial_summary: Elementwise signed log1p: sign(x)*ln(1+|x|).
+editorial_approach: ln(1+x) compresses large magnitudes while keeping small ones nearly linear (ln(1+x) is approximately x near 0), and the sign trick extends it to negatives symmetrically.
+time_complexity: O(n)
+space_complexity: O(n)
+pitfalls:
+  - Plain ln(x) crashes on zeros and negatives
+  - Forgetting the sign restore

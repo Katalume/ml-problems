@@ -1,0 +1,13 @@
+title: Feature Hashing
+difficulty: Easy
+category: Data Preprocessing
+tags: [feature-engineering, nlp]
+time_limit: 3
+memory_limit: 128000
+editorial_summary: A tiny deterministic string hash, then mod-bucket counting.
+editorial_approach: Collisions are the accepted price: two tokens sharing a bucket add together, but with enough buckets a linear model barely notices - the insight behind Vowpal Wabbit.
+time_complexity: O(total chars)
+space_complexity: O(n_buckets)
+pitfalls:
+  - Using Python's built-in hash() which is salted per process
+  - Off-by-one in the position weights

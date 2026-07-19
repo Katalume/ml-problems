@@ -1,0 +1,13 @@
+title: Hinge and Squared Hinge Loss
+difficulty: Medium
+category: Model Evaluation
+tags: [metrics, svm, classification]
+time_limit: 3
+memory_limit: 128000
+editorial_summary: max(0, 1 - margin) per sample, aggregated twice.
+editorial_approach: A correctly classified point at margin 0.9 still pays - hinge charges for confidence, not just correctness, which is what pushes the SVM boundary away from the data.
+time_complexity: O(n)
+space_complexity: O(1)
+pitfalls:
+  - Correct-but-inside-margin points DO count as violations
+  - Squared hinge squares the clamped value, not the raw margin

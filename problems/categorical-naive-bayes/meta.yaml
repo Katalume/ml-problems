@@ -1,0 +1,13 @@
+title: Categorical Naive Bayes with Laplace Smoothing
+difficulty: Medium
+category: Supervised Learning
+tags: [naive-bayes, classification, probability]
+time_limit: 3
+memory_limit: 128000
+editorial_summary: Count tables per (feature, class), Laplace-smooth with the per-feature vocabulary size.
+editorial_approach: The +1/V_j smoothing keeps a single unseen category from zeroing the whole product - work in log space and the classifier is a handful of dictionary lookups.
+time_complexity: O(nd + m d k)
+space_complexity: O(k d V)
+pitfalls:
+  - Vocabulary size per FEATURE, not global
+  - Ties -> smaller class via strict > scan

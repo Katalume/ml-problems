@@ -1,0 +1,13 @@
+title: Simple Exponential Smoothing
+difficulty: Easy
+category: Data Preprocessing
+tags: [time-series, forecasting, smoothing]
+time_limit: 3
+memory_limit: 128000
+editorial_summary: One left-to-right recurrence.
+editorial_approach: Alpha near 1 tracks the series closely (low bias, high variance); alpha near 0 averages history heavily. The next-step forecast is simply the final smoothed level.
+time_complexity: O(n)
+space_complexity: O(n)
+pitfalls:
+  - Seeding with 0 instead of the first observation
+  - Rounding inside the recurrence (compounds error)

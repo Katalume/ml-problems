@@ -1,0 +1,13 @@
+title: Top Two Principal Components via Deflation
+difficulty: Hard
+category: Unsupervised Learning
+tags: [pca, linear-algebra, dimensionality-reduction]
+time_limit: 6
+memory_limit: 128000
+editorial_summary: Power iteration, rank-one deflation, power iteration again.
+editorial_approach: Deflation subtracts PC1's entire contribution from the covariance, so the SAME algorithm then finds what was second - the simplest route to multiple components and the conceptual seed of Lanczos methods.
+time_complexity: O(n d^2 + iters d^2)
+space_complexity: O(d^2)
+pitfalls:
+  - Deflate with the OUTER product times lambda1
+  - Apply the sign fix before deflating (it changes nothing) but definitely before output

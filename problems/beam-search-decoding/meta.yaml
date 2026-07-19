@@ -1,0 +1,13 @@
+title: Beam Search Decoding
+difficulty: Hard
+category: NLP
+tags: [decoding, language-models, search]
+time_limit: 3
+memory_limit: 128000
+editorial_summary: Expand, score, prune to B - repeated T times with deterministic ties.
+editorial_approach: With independent steps beam search and greedy agree, BUT the tie rules and the pruning bookkeeping are exactly what real seq2seq decoders need; this isolates the mechanics from the model.
+time_complexity: O(T B V log(BV))
+space_complexity: O(B T)
+pitfalls:
+  - Prune AFTER expanding all beams
+  - Ties: higher score first, then lexicographically smaller sequence

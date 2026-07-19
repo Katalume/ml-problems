@@ -1,0 +1,13 @@
+title: Smith-Waterman Local Alignment
+difficulty: Hard
+category: NLP
+tags: [dynamic-programming, alignment, bioinformatics]
+time_limit: 3
+memory_limit: 128000
+editorial_summary: Needleman-Wunsch with a floor at zero and a global argmax.
+editorial_approach: The zero floor lets an alignment RESTART anywhere, which is exactly what makes it local: bad prefixes cost nothing. The argmax cell marks where the best local alignment ends.
+time_complexity: O(mn)
+space_complexity: O(mn)
+pitfalls:
+  - The max(0, ...) floor is the whole difference from global alignment
+  - Argmax tie order (row-major)

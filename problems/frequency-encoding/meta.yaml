@@ -1,0 +1,13 @@
+title: Frequency Encoding
+difficulty: Easy
+category: Data Preprocessing
+tags: [feature-engineering, preprocessing]
+time_limit: 3
+memory_limit: 128000
+editorial_summary: Count once, then map each value through count/n.
+editorial_approach: Unlike one-hot, identical frequencies collide (two categories seen 5 times get the same code) - a known and usually acceptable trade for a single dense column.
+time_complexity: O(n)
+space_complexity: O(k)
+pitfalls:
+  - Absolute counts instead of relative frequencies
+  - Recounting per element (quadratic)

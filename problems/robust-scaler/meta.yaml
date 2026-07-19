@@ -1,0 +1,13 @@
+title: Robust Scaling with Median and IQR
+difficulty: Easy
+category: Data Preprocessing
+tags: [preprocessing, outliers]
+time_limit: 3
+memory_limit: 128000
+editorial_summary: Per column: interpolated median and quartiles, then (x - median)/IQR with a zero guard.
+editorial_approach: Because median and IQR ignore extreme values, one huge outlier no longer squashes the rest of the column to near-zero as z-scoring would.
+time_complexity: O(rows*cols*log rows)
+space_complexity: O(rows)
+pitfalls:
+  - IQR zero guard
+  - Scaling rows instead of columns

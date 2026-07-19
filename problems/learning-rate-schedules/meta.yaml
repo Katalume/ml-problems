@@ -1,0 +1,13 @@
+title: Learning-Rate Schedules
+difficulty: Medium
+category: Supervised Learning
+tags: [optimization, neural-networks]
+time_limit: 3
+memory_limit: 128000
+editorial_summary: Three closed-form formulas evaluated at the requested epochs.
+editorial_approach: Cosine reaches exactly 0 at the final epoch while step decay drops in discrete cliffs - plotting all three against each other is the fastest way to internalize why warm restarts exist.
+time_complexity: O(len(epochs))
+space_complexity: O(1)
+pitfalls:
+  - floor in the step schedule
+  - total-1 in the cosine denominator

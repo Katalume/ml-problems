@@ -1,0 +1,13 @@
+title: Batch Normalization Forward Pass
+difficulty: Medium
+category: Supervised Learning
+tags: [neural-networks, normalization]
+time_limit: 3
+memory_limit: 128000
+editorial_summary: Column-wise standardize with epsilon, then the affine transform.
+editorial_approach: Gamma and beta give the network the option to UNDO normalization if that helps - at gamma = sqrt(var), beta = mean the layer becomes the identity, which is why BN never reduces expressiveness.
+time_complexity: O(nd)
+space_complexity: O(d)
+pitfalls:
+  - Population variance over the batch (no n-1)
+  - Epsilon inside the sqrt

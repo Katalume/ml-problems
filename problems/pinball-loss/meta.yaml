@@ -1,0 +1,13 @@
+title: Pinball Loss for Quantile Forecasts
+difficulty: Medium
+category: Model Evaluation
+tags: [metrics, forecasting, quantile]
+time_limit: 3
+memory_limit: 128000
+editorial_summary: The asymmetric hinge around the quantile level.
+editorial_approach: For q = 0.9, under-prediction costs 9x more than over-prediction - which is exactly what forces the forecaster to place the P90 line high enough that reality falls below it 90% of the time.
+time_complexity: O(nq)
+space_complexity: O(1)
+pitfalls:
+  - Swapping the two branches
+  - Averaging across quantiles instead of per quantile

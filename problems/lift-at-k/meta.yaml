@@ -1,0 +1,13 @@
+title: Lift at K
+difficulty: Easy
+category: Model Evaluation
+tags: [metrics, ranking, marketing]
+time_limit: 3
+memory_limit: 128000
+editorial_summary: Top-k precision divided by overall prevalence.
+editorial_approach: Lift 3.0 means the model's top slice is three times richer in positives than a random slice - the number that directly sizes campaign ROI.
+time_complexity: O(n log n)
+space_complexity: O(n)
+pitfalls:
+  - Unstable ordering on tied scores
+  - Dividing by top-k rate instead of base rate

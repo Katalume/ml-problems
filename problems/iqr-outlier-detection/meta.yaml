@@ -1,0 +1,13 @@
+title: IQR Outlier Detection
+difficulty: Easy
+category: Data Preprocessing
+tags: [statistics, outliers]
+time_limit: 3
+memory_limit: 128000
+editorial_summary: Quartiles via interpolated percentiles, fences at 1.5 IQR, one filtering pass.
+editorial_approach: Q1 is the 25th and Q3 the 75th interpolated percentile of the sorted data. Anything strictly below the low fence or above the high fence is an outlier.
+time_complexity: O(n log n)
+space_complexity: O(n)
+pitfalls:
+  - Different quartile conventions give different fences - use interpolation
+  - Strict inequality at the fences

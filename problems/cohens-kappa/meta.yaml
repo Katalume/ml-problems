@@ -1,0 +1,13 @@
+title: Cohen's Kappa
+difficulty: Easy
+category: Model Evaluation
+tags: [metrics, classification, agreement]
+time_limit: 3
+memory_limit: 128000
+editorial_summary: Observed agreement minus chance agreement, normalized.
+editorial_approach: p_e multiplies each rater's marginal label frequencies - the agreement two independent raters with those habits would produce randomly. Kappa above 0.6 is usually called substantial.
+time_complexity: O(n)
+space_complexity: O(k)
+pitfalls:
+  - Forgetting the p_e = 1 degenerate case
+  - Computing marginals from the wrong rater

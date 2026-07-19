@@ -1,0 +1,13 @@
+title: Radius Neighbors Classifier
+difficulty: Medium
+category: Supervised Learning
+tags: [knn, classification]
+time_limit: 3
+memory_limit: 128000
+editorial_summary: Filter by distance <= r, majority vote, global-majority fallback.
+editorial_approach: The fallback matters: with a small radius, outlier queries would otherwise have no prediction at all - sklearn raises by default, this contract degrades gracefully.
+time_complexity: O(m n)
+space_complexity: O(n)
+pitfalls:
+  - Strict < instead of <= at the radius
+  - Forgetting the empty-neighbourhood fallback

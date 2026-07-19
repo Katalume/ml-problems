@@ -1,0 +1,13 @@
+title: Median and Mode
+difficulty: Easy
+category: Data Preprocessing
+tags: [statistics, preprocessing]
+time_limit: 3
+memory_limit: 128000
+editorial_summary: Sort once for the median; count frequencies for the mode with a smallest-value tie rule.
+editorial_approach: Sort the list: odd length takes the middle, even length averages the two middles. Count with a dict and pick max by (count, -value) or scan sorted keys.
+time_complexity: O(n log n)
+space_complexity: O(n)
+pitfalls:
+  - Even-length median must average two values
+  - Mode ties must return the SMALLEST value

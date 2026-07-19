@@ -1,0 +1,13 @@
+title: Longest Common Subsequence with Traceback
+difficulty: Hard
+category: NLP
+tags: [dynamic-programming, similarity]
+time_limit: 3
+memory_limit: 128000
+editorial_summary: The textbook LCS table plus a fully specified traceback.
+editorial_approach: Many distinct LCSs of the same length usually exist; the up-over-left preference picks one canonically, turning an ambiguous answer into a checkable one - the same trick diff tools use for stable output.
+time_complexity: O(mn)
+space_complexity: O(mn)
+pitfalls:
+  - Traceback preference up when EQUAL
+  - Matches must take the diagonal even if up/left tie it

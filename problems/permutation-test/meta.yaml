@@ -1,0 +1,13 @@
+title: Permutation Test for Mean Difference
+difficulty: Medium
+category: Model Evaluation
+tags: [statistics, hypothesis-testing, random]
+time_limit: 3
+memory_limit: 128000
+editorial_summary: Shuffle the pooled data, re-split, compare absolute differences.
+editorial_approach: Under the null hypothesis labels are exchangeable, so shuffling simulates the world where the treatment does nothing; a tiny p-value means the observed gap almost never arises by relabeling.
+time_complexity: O(n_perm n)
+space_complexity: O(n)
+pitfalls:
+  - One-sided vs two-sided (this contract is two-sided via absolute values)
+  - Re-seeding inside the loop

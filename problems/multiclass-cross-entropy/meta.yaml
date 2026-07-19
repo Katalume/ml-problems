@@ -1,0 +1,13 @@
+title: Multiclass Cross-Entropy Loss
+difficulty: Medium
+category: Model Evaluation
+tags: [metrics, classification, probability]
+time_limit: 3
+memory_limit: 128000
+editorial_summary: Pick each row's true-class probability, negative log, average.
+editorial_approach: Only the probability assigned to the TRUE class matters - the loss ignores how the rest is distributed, a property that surprises people until they differentiate softmax+CE and get p minus one-hot.
+time_complexity: O(n)
+space_complexity: O(1)
+pitfalls:
+  - Clipping before the log
+  - Worst-sample ties -> smaller index (strict >)

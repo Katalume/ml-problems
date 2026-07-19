@@ -1,0 +1,13 @@
+title: Matthews Correlation Coefficient
+difficulty: Medium
+category: Model Evaluation
+tags: [metrics, classification, imbalanced-data]
+time_limit: 3
+memory_limit: 128000
+editorial_summary: The 2x2 correlation formula with a zero-product guard.
+editorial_approach: MCC is literally Pearson correlation between the true and predicted label vectors - +1 perfect, 0 random, -1 perfectly wrong - which is why an all-positive classifier on a 95/5 dataset scores 0, not 0.95.
+time_complexity: O(n)
+space_complexity: O(1)
+pitfalls:
+  - The guard covers ANY zero factor
+  - Integer overflow is a non-issue in Python but sign errors are not

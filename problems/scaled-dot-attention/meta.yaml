@@ -1,0 +1,13 @@
+title: Scaled Dot-Product Attention
+difficulty: Medium
+category: NLP
+tags: [transformers, attention, neural-networks]
+time_limit: 3
+memory_limit: 128000
+editorial_summary: Score, scale, row-softmax, weighted sum of values.
+editorial_approach: The sqrt(d_k) scaling stops dot products from growing with dimension and saturating the softmax - remove it and gradients die in large models, which is exactly why the paper included it.
+time_complexity: O(n m d)
+space_complexity: O(n m)
+pitfalls:
+  - Scaling by d_k instead of sqrt(d_k)
+  - Softmax across the wrong axis

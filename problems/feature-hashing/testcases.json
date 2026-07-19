@@ -1,0 +1,36 @@
+[
+ {
+  "input": "{\"tokens\":[\"cat\",\"dog\",\"cat\"],\"n_buckets\":5}",
+  "expectedOutput": "[0,3,0,0,0]",
+  "isPublic": true
+ },
+ {
+  "input": "{\"tokens\":[\"wolf\",\"cat\",\"fish\",\"cat\",\"tiger\",\"tiger\",\"wolf\",\"dog\",\"bear\",\"cat\",\"bear\",\"cat\",\"fish\",\"tiger\",\"dog\",\"bird\",\"fish\",\"bear\",\"wolf\",\"dog\",\"tiger\"],\"n_buckets\":11}",
+  "expectedOutput": "[0,0,3,8,3,1,6,0,0,0,0]",
+  "isPublic": true
+ },
+ {
+  "input": "{\"tokens\":[\"bear\",\"wolf\",\"wolf\",\"fish\",\"dog\",\"wolf\",\"cat\",\"bear\",\"wolf\",\"lion\",\"dog\",\"wolf\",\"fish\",\"bear\"],\"n_buckets\":8}",
+  "expectedOutput": "[0,8,0,1,0,0,0,5]"
+ },
+ {
+  "input": "{\"tokens\":[\"cat\",\"lion\",\"wolf\",\"bear\",\"dog\",\"fish\",\"cat\",\"lion\",\"cat\",\"cat\",\"cat\",\"lion\",\"wolf\",\"bird\",\"fish\",\"bear\",\"fish\",\"fish\",\"tiger\",\"tiger\"],\"n_buckets\":15}",
+  "expectedOutput": "[1,1,0,0,2,0,0,0,6,0,0,8,2,0,0]"
+ },
+ {
+  "input": "{\"tokens\":[\"bird\",\"dog\",\"bear\",\"tiger\",\"bird\",\"bird\",\"fish\",\"lion\",\"tiger\",\"cat\",\"lion\"],\"n_buckets\":12}",
+  "expectedOutput": "[0,2,0,1,0,2,3,1,0,0,0,2]"
+ },
+ {
+  "input": "{\"tokens\":[\"dog\",\"bear\",\"lion\",\"bear\",\"tiger\",\"wolf\",\"wolf\",\"fish\",\"cat\",\"fish\",\"lion\",\"tiger\",\"tiger\",\"bear\",\"bird\",\"fish\",\"dog\",\"bear\"],\"n_buckets\":9}",
+  "expectedOutput": "[0,2,8,4,0,0,1,3,0]"
+ },
+ {
+  "input": "{\"tokens\":[\"cat\",\"bear\",\"bear\",\"bird\",\"wolf\",\"fish\",\"bear\",\"bird\",\"wolf\",\"bear\",\"bird\",\"bear\",\"dog\",\"dog\"],\"n_buckets\":5}",
+  "expectedOutput": "[3,3,5,3,0]"
+ },
+ {
+  "input": "{\"tokens\":[\"tiger\",\"dog\",\"cat\",\"tiger\",\"dog\",\"bird\"],\"n_buckets\":13}",
+  "expectedOutput": "[0,0,0,0,1,0,0,2,0,0,3,0,0]"
+ }
+]

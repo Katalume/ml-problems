@@ -1,0 +1,92 @@
+[
+ {
+  "input": "{\"docs\":[\"the cat sat\",\"cat cat cat cat\",\"dogs bark\"],\"query\":\"cat\"}",
+  "expectedOutput": "{\"ranking\":[1,0,2],\"scores\":[0.47,0.8,0.0]}",
+  "isPublic": true
+ },
+ {
+  "input": "{\"docs\":[\"model learn ml a fast data the run data train a train learn learn the dog dog cat\",\"model data fast a learn fast data ml cat\"],\"query\":\"ml run\"}",
+  "expectedOutput": "{\"ranking\":[0,1],\"scores\":[0.7613,0.2145]}",
+  "isPublic": true
+ },
+ {
+  "input": "{\"docs\":[\"a a the learn cat ml ml learn\",\"ml run a the a ml learn\",\"fast train ml train the\",\"learn ml train a a data run ml cat train ml\",\"a model dog dog ml\",\"train ml learn dog dog dog\"],\"query\":\"a fast\"}",
+  "expectedOutput": "{\"ranking\":[2,1,0,3,4,5],\"scores\":[0.6035,0.6312,1.7677,0.5332,0.507,0.0]}"
+ },
+ {
+  "input": "{\"docs\":[\"run run model fast run train\",\"ml ml a train fast model the a cat run a ml fast\",\"a dog a data learn a a the train the data the model ml the model learn\",\"the learn model a a dog fast cat\",\"the ml learn model run ml learn the run cat dog ml dog\",\"dog train ml learn fast learn the run the train ml fast learn ml a learn\"],\"query\":\"run\"}",
+  "expectedOutput": "{\"ranking\":[0,4,1,5,2,3],\"scores\":[0.8432,0.4286,0.0,0.0,0.6176,0.387]}"
+ },
+ {
+  "input": "{\"docs\":[\"data ml the run model fast data a data\",\"ml model train the train a dog learn data train the a the train the train ml learn train\",\"a learn ml fast train train fast model the\",\"run the the ml cat data learn data the dog a\",\"dog dog the run data a learn the train dog\",\"cat the cat run dog model train ml fast fast ml a run the\",\"train dog model fast learn the\",\"data learn dog data a run train model data\",\"train cat the model model train cat learn dog data run model the ml the data the data model\"],\"query\":\"dog cat\"}",
+  "expectedOutput": "{\"ranking\":[5,8,3,4,6,7,1,0,2],\"scores\":[0.0,0.2255,0.0,1.3785,0.4983,1.6792,0.3692,0.3218,1.4783]}"
+ },
+ {
+  "input": "{\"docs\":[\"data train learn ml model fast a ml a model fast the dog a cat learn\",\"learn run model ml learn model learn ml fast dog ml data\",\"the ml model fast data data the cat fast learn learn learn a ml a data model train\",\"a a data cat fast learn\",\"dog run run data the train ml ml a data ml model fast fast cat cat cat the a\"],\"query\":\"model ml\"}",
+  "expectedOutput": "{\"ranking\":[1,0,2,4,3],\"scores\":[0.7898,0.9313,0.7568,0.0,0.6918]}"
+ },
+ {
+  "input": "{\"docs\":[\"data cat learn train model learn dog train dog a learn the model dog fast\",\"the run cat ml run cat cat ml run cat train data model learn dog a the cat train\",\"cat train run cat model fast dog\",\"model the a run train model learn dog model\",\"run model data dog cat dog the the a a dog cat\",\"fast dog learn model run\"],\"query\":\"the cat\"}",
+  "expectedOutput": "{\"ranking\":[1,4,0,2,3,5],\"scores\":[0.7654,1.2727,0.7172,0.4841,1.2328,0.0]}"
+ },
+ {
+  "input": "{\"docs\":[\"data run fast\",\"learn ml cat train a fast fast model dog fast model\",\"model fast train dog learn run fast cat learn fast learn train model fast dog dog fast\",\"run train the dog dog ml data the model the learn\"],\"query\":\"cat fast\"}",
+  "expectedOutput": "{\"ranking\":[1,2,0,3],\"scores\":[0.5256,1.2661,1.1617,0.0]}"
+ },
+ {
+  "input": "{\"docs\":[\"learn cat data model ml learn train fast model data learn the train learn cat\",\"learn run fast a data learn model fast data run dog learn the\",\"ml learn learn fast model run run dog fast cat dog run learn model\",\"model dog model dog a dog model data\",\"a data a data ml data dog train fast fast a data\",\"learn cat ml data the train model dog the a cat\",\"the data model data the the run model cat ml model model data learn ml data\",\"train fast model data train ml cat run dog dog fast fast the fast learn model dog cat learn\",\"the model fast cat dog data ml dog model model a run model a data learn cat\"],\"query\":\"the model\"}",
+  "expectedOutput": "{\"ranking\":[6,5,8,0,1,7,3,2,4],\"scores\":[0.6422,0.6109,0.2316,0.303,0.0,0.8388,0.9783,0.5772,0.6739]}"
+ },
+ {
+  "input": "{\"docs\":[\"the learn dog dog ml learn learn dog dog model\",\"run fast the run model cat the cat model\",\"a fast the data\",\"dog ml ml dog dog model cat cat learn dog fast learn\"],\"query\":\"run ml\"}",
+  "expectedOutput": "{\"ranking\":[1,3,0,2],\"scores\":[0.6513,1.7043,0.0,0.8846]}"
+ },
+ {
+  "input": "{\"docs\":[\"the a cat ml the train model ml the learn learn fast the ml ml train\",\"model train data a learn fast a data learn cat dog a data a model the learn\",\"ml ml train learn dog ml learn dog learn data ml learn dog data learn fast a run\",\"a dog ml\",\"learn run fast model train model model data train run dog the ml model dog learn fast\",\"model run cat data fast cat model fast the model cat run the train train cat\",\"the fast dog run run fast the dog model run data ml train fast fast dog\"],\"query\":\"train cat cat\"}",
+  "expectedOutput": "{\"ranking\":[5,0,1,4,6,2,3],\"scores\":[1.0839,0.9667,0.1887,0.0,0.2825,1.7652,0.1998]}"
+ },
+ {
+  "input": "{\"docs\":[\"train cat model dog the dog learn the train model train the\",\"run cat train dog fast model ml model run cat the fast fast\",\"ml run run a model\"],\"query\":\"data\"}",
+  "expectedOutput": "{\"ranking\":[0,1,2],\"scores\":[0.0,0.0,0.0]}"
+ },
+ {
+  "input": "{\"docs\":[\"the the a a the a run cat a ml learn data ml data ml model a\",\"ml a dog learn\",\"the train learn dog learn cat ml train model a ml fast model train ml\",\"fast train the fast data cat dog run dog fast a model model fast cat a\"],\"query\":\"train\"}",
+  "expectedOutput": "{\"ranking\":[2,3,0,1],\"scores\":[0.0,0.0,1.1125,0.6279]}"
+ },
+ {
+  "input": "{\"docs\":[\"ml ml cat\",\"dog fast the run run\"],\"query\":\"run data cat\"}",
+  "expectedOutput": "{\"ranking\":[1,0],\"scores\":[0.781,0.9166]}"
+ },
+ {
+  "input": "{\"docs\":[\"a a data\",\"model fast a a learn train learn run\",\"a data a model learn fast learn cat data cat fast train a\",\"data fast the train cat cat data data ml train the cat run dog a ml learn cat\"],\"query\":\"model a the\"}",
+  "expectedOutput": "{\"ranking\":[3,1,2,0],\"scores\":[0.1954,0.9393,0.7918,1.4785]}"
+ },
+ {
+  "input": "{\"docs\":[\"the train run train fast train learn run fast a cat the ml dog learn run ml\",\"cat cat train train learn dog train train a learn\",\"dog the model run the fast cat learn\",\"ml dog model learn cat run the the run learn a the train ml ml run\",\"data data data learn cat train dog cat fast model model dog learn data a model train\",\"model data fast cat fast data train the the data cat ml the fast\"],\"query\":\"data model\"}",
+  "expectedOutput": "{\"ranking\":[4,5,2,3,0,1],\"scores\":[0.0,0.0,0.5432,0.4103,2.4771,2.1427]}"
+ },
+ {
+  "input": "{\"docs\":[\"dog a cat dog model a dog fast a the a model\",\"train a a train train fast cat run dog learn model dog the dog data\",\"learn a model the data learn fast data fast data cat ml ml\",\"cat model cat a run cat a the run\",\"ml fast dog the learn the the train a a learn\",\"run dog train train dog\",\"the learn fast train cat run run dog dog train fast the ml train learn dog fast\",\"fast model dog model a learn ml fast learn a a the dog model ml\",\"a fast data ml train dog a train fast ml run fast the\"],\"query\":\"data fast data\"}",
+  "expectedOutput": "{\"ranking\":[2,8,1,6,7,4,0,3,5],\"scores\":[0.2901,1.2134,2.125,0.0,0.3012,0.0,0.4368,0.383,1.4926]}"
+ },
+ {
+  "input": "{\"docs\":[\"a learn cat run learn run ml a a model run dog model run train\",\"run model learn learn a data cat ml fast\",\"ml run dog train ml a cat fast ml data dog learn dog learn a learn cat model\"],\"query\":\"train model\"}",
+  "expectedOutput": "{\"ranking\":[0,2,1],\"scores\":[0.6418,0.1591,0.5348]}"
+ },
+ {
+  "input": "{\"docs\":[\"ml model cat\",\"dog cat model run data ml a run\"],\"query\":\"fast data data\"}",
+  "expectedOutput": "{\"ranking\":[1,0],\"scores\":[0.0,0.5754]}"
+ },
+ {
+  "input": "{\"docs\":[\"learn train fast a data train cat a data train cat run cat dog the\",\"train ml fast\",\"the a run learn dog dog the cat dog a cat data a fast run model data learn\",\"cat learn the cat train model train\"],\"query\":\"dog run\"}",
+  "expectedOutput": "{\"ranking\":[2,0,1,3],\"scores\":[1.1769,0.0,1.8024,0.0]}"
+ },
+ {
+  "input": "{\"docs\":[\"ml train data model cat ml learn model data train dog ml the a fast data\",\"fast learn data train the cat\",\"run model a learn learn the a cat\"],\"query\":\"dog train\"}",
+  "expectedOutput": "{\"ranking\":[0,1,2],\"scores\":[1.3352,0.5732,0.0]}"
+ },
+ {
+  "input": "{\"docs\":[\"cat fast run a fast model data model ml\",\"the the learn a the cat model cat train run\",\"a a cat fast train dog run a train a a a cat cat the data run\"],\"query\":\"a data a\"}",
+  "expectedOutput": "{\"ranking\":[0,2,1],\"scores\":[0.68,0.1444,0.6471]}"
+ }
+]

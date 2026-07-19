@@ -1,0 +1,13 @@
+title: 2-D Convolution Forward Pass
+difficulty: Hard
+category: Supervised Learning
+tags: [cnn, neural-networks, computer-vision]
+time_limit: 3
+memory_limit: 128000
+editorial_summary: A double sliding window of dot products.
+editorial_approach: The example kernel computes x[i][j] - x[i+1][j+1] - a diagonal edge detector. Every vision model's first layer is a bank of exactly such small learned stencils; output size is floor((H-kh)/s)+1 by floor((W-kw)/s)+1.
+time_complexity: O(H W kh kw / s^2)
+space_complexity: O(output)
+pitfalls:
+  - Valid-mode output dimensions
+  - Row/column index roles - test with a non-square kernel

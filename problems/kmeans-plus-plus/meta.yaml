@@ -1,0 +1,13 @@
+title: Seeded K-Means++ Initialization
+difficulty: Hard
+category: Unsupervised Learning
+tags: [clustering, kmeans, random]
+time_limit: 3
+memory_limit: 128000
+editorial_summary: D-squared weighted sampling implemented with one uniform draw and a cumulative walk.
+editorial_approach: Sampling proportional to squared distance provably yields an O(log k)-competitive clustering in expectation - the 2007 result that made k-means respectable. The exact cumulative-walk protocol makes the randomness auditable.
+time_complexity: O(k n d)
+space_complexity: O(n)
+pitfalls:
+  - Strictly exceed r in the cumulative walk
+  - D2 uses the NEAREST center so far, refreshed after every pick

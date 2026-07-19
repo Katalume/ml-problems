@@ -1,0 +1,13 @@
+title: Near-Duplicate Detection with Shingles
+difficulty: Medium
+category: NLP
+tags: [nlp, similarity, deduplication]
+time_limit: 3
+memory_limit: 128000
+editorial_summary: Shingle sets + pairwise Jaccard + a threshold sweep.
+editorial_approach: Shingles of k >= 3 words capture phrasing, not vocabulary - two documents about the same topic in different words score near zero, while light paraphrases stay high. This is MinHash's exact target quantity.
+time_complexity: O(pairs * shingles)
+space_complexity: O(total shingles)
+pitfalls:
+  - Word shingles, not character windows
+  - Empty-set similarity convention

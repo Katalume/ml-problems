@@ -1,0 +1,13 @@
+title: Transformer Feed-Forward Block
+difficulty: Hard
+category: NLP
+tags: [transformers, neural-networks]
+time_limit: 3
+memory_limit: 128000
+editorial_summary: Linear-ReLU-linear, residual add, layer norm - in exactly that order.
+editorial_approach: The residual connection is why hundred-layer transformers train at all: the block only has to learn a CORRECTION to the identity. Putting the norm after the add (post-norm) matches the original paper.
+time_complexity: O(n d_ff d)
+space_complexity: O(d_ff)
+pitfalls:
+  - Residual added BEFORE the norm
+  - ReLU between the two linears only

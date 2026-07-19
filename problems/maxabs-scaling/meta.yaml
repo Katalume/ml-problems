@@ -1,0 +1,13 @@
+title: Max-Abs Feature Scaling
+difficulty: Easy
+category: Data Preprocessing
+tags: [preprocessing, feature-engineering]
+time_limit: 3
+memory_limit: 128000
+editorial_summary: Divide each column by max(|x|), guarding all-zero columns.
+editorial_approach: Unlike min-max scaling there is no shift, so zero entries remain exactly zero - the property that keeps sparse matrices sparse.
+time_complexity: O(rows*cols)
+space_complexity: O(cols)
+pitfalls:
+  - Using max(x) instead of max(|x|)
+  - All-zero column guard

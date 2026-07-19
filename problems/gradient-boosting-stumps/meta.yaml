@@ -1,0 +1,13 @@
+title: Gradient Boosting with Regression Stumps
+difficulty: Hard
+category: Supervised Learning
+tags: [boosting, ensembles, regression]
+time_limit: 6
+memory_limit: 128000
+editorial_summary: Mean base model, then T rounds of residual-fitting stumps.
+editorial_approach: This is literal gradient descent in function space: residuals are the negative gradient of squared loss, the stump is the step direction, lr the step size. Ten shallow stumps already trace the staircase toward the target.
+time_complexity: O(T n^2)
+space_complexity: O(n)
+pitfalls:
+  - Stump predicts the residual MEANS of each side
+  - Update by lr times the stump, not the full residual

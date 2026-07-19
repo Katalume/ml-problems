@@ -1,0 +1,13 @@
+title: Cost-Sensitive Classification Evaluation
+difficulty: Medium
+category: Model Evaluation
+tags: [metrics, classification, business]
+time_limit: 3
+memory_limit: 128000
+editorial_summary: Accumulate C[t][p] per sample, track per-cell totals.
+editorial_approach: Optimizing accuracy with these costs would be malpractice: one false negative at cost 10 outweighs nine false positives. Cost matrices are how business reality enters the evaluation.
+time_complexity: O(n)
+space_complexity: O(1)
+pitfalls:
+  - Cost indexed [truth][prediction], not the reverse
+  - Worst cell by TOTAL contributed cost, not count

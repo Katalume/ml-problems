@@ -1,0 +1,13 @@
+title: MAPE and SMAPE
+difficulty: Easy
+category: Model Evaluation
+tags: [metrics, regression, forecasting]
+time_limit: 3
+memory_limit: 128000
+editorial_summary: Two averaged ratio sums; SMAPE guards the zero denominator.
+editorial_approach: MAPE punishes under-forecasts of small actuals brutally because the denominator is |y| alone; SMAPE splits the denominator between actual and prediction, bounding each term at 200%.
+time_complexity: O(n)
+space_complexity: O(1)
+pitfalls:
+  - Dividing by y instead of |y|
+  - SMAPE zero-denominator terms must contribute 0

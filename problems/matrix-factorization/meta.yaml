@@ -1,0 +1,13 @@
+title: Matrix Factorization for Recommendations
+difficulty: Hard
+category: Supervised Learning
+tags: [recommender-systems, matrix-factorization, random]
+time_limit: 6
+memory_limit: 128000
+editorial_summary: Seeded init, SGD over observed cells with simultaneous regularized updates.
+editorial_approach: Every detail here - init order, visit order, simultaneous update - exists so two implementations produce bit-identical embeddings. This is the exact algorithm (minus biases) that won the Netflix Prize's first leaderboard jumps.
+time_complexity: O(epochs |obs| rank)
+space_complexity: O((n+m) rank)
+pitfalls:
+  - V's init draws come AFTER all of U's
+  - Both updates use the pre-update factor values

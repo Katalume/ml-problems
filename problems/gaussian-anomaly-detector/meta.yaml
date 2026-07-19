@@ -1,0 +1,13 @@
+title: Gaussian Anomaly Detector
+difficulty: Medium
+category: Unsupervised Learning
+tags: [anomaly-detection, probability]
+time_limit: 3
+memory_limit: 128000
+editorial_summary: Per-feature Gaussian fit, product density (sum of logs), threshold.
+editorial_approach: Working in log space then exponentiating only for the threshold comparison avoids underflow when features multiply many small densities - compare log p < log epsilon instead.
+time_complexity: O(nd + md)
+space_complexity: O(d)
+pitfalls:
+  - Sample variance instead of population
+  - Comparing raw densities that underflowed to 0

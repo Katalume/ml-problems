@@ -1,0 +1,13 @@
+title: Vector Projection
+difficulty: Easy
+category: Supervised Learning
+tags: [linear-algebra, geometry]
+time_limit: 3
+memory_limit: 128000
+editorial_summary: One dot product ratio, then scale b by it.
+editorial_approach: The projection is the point of the line spanned by b closest to a; the residual a - proj is orthogonal to b, the fact that underlies the normal equations.
+time_complexity: O(n)
+space_complexity: O(n)
+pitfalls:
+  - Dividing by |b| instead of dot(b,b)
+  - Projecting b onto a by mistake

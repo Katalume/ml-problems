@@ -1,0 +1,13 @@
+title: Depth-Two Decision Tree
+difficulty: Hard
+category: Supervised Learning
+tags: [decision-trees, classification]
+time_limit: 6
+memory_limit: 128000
+editorial_summary: Recursive best-Gini splitting with airtight tie rules, capped at depth 2.
+editorial_approach: Depth 2 means at most 3 splits and 4 leaves - small enough to verify by hand, large enough to force the recursion, the impurity bookkeeping and every tie rule a full CART needs.
+time_complexity: O(d n^2)
+space_complexity: O(n)
+pitfalls:
+  - Midpoints within the NODE's data, not the global data
+  - Leaf majority ties -> label 0; split ties -> smaller feature then threshold

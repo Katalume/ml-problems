@@ -1,0 +1,36 @@
+[
+ {
+  "input": "{\"text\":\"the cat and the dog and the bird\",\"k\":2}",
+  "expectedOutput": "[[\"the\",3],[\"and\",2]]",
+  "isPublic": true
+ },
+ {
+  "input": "{\"text\":\"runs fish runs dog a fish runs runs cat bird dog bird runs runs dog a fish jumps the bird the runs dog a cat bird fish jumps cat\",\"k\":2}",
+  "expectedOutput": "[[\"runs\",7],[\"bird\",4]]",
+  "isPublic": true
+ },
+ {
+  "input": "{\"text\":\"dog fish jumps fish bird the the runs runs fish jumps fish\",\"k\":5}",
+  "expectedOutput": "[[\"fish\",4],[\"jumps\",2],[\"runs\",2],[\"the\",2],[\"bird\",1]]"
+ },
+ {
+  "input": "{\"text\":\"fish bird bird cat runs runs bird runs bird dog jumps a runs runs dog the cat cat jumps runs cat a cat runs a the runs jumps dog fish runs a bird dog runs\",\"k\":5}",
+  "expectedOutput": "[[\"runs\",10],[\"bird\",5],[\"cat\",5],[\"a\",4],[\"dog\",4]]"
+ },
+ {
+  "input": "{\"text\":\"runs cat cat cat fish bird runs the runs dog dog bird jumps fish the jumps dog runs cat a fish bird a fish fish cat cat runs runs runs cat bird jumps bird the dog dog a bird runs the fish\",\"k\":2}",
+  "expectedOutput": "[[\"runs\",8],[\"cat\",7]]"
+ },
+ {
+  "input": "{\"text\":\"jumps bird bird cat a the the a bird cat bird a the fish a dog dog fish the runs jumps the dog bird bird fish runs\",\"k\":5}",
+  "expectedOutput": "[[\"bird\",6],[\"the\",5],[\"a\",4],[\"dog\",3],[\"fish\",3]]"
+ },
+ {
+  "input": "{\"text\":\"cat jumps runs fish cat cat a a a fish a a\",\"k\":2}",
+  "expectedOutput": "[[\"a\",5],[\"cat\",3]]"
+ },
+ {
+  "input": "{\"text\":\"runs jumps a the bird fish jumps jumps dog jumps runs jumps the the dog dog dog fish a dog bird a\",\"k\":2}",
+  "expectedOutput": "[[\"dog\",5],[\"jumps\",5]]"
+ }
+]

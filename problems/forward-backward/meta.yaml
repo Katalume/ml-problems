@@ -1,0 +1,13 @@
+title: Forward-Backward State Posteriors
+difficulty: Hard
+category: NLP
+tags: [hmm, dynamic-programming, probability]
+time_limit: 3
+memory_limit: 128000
+editorial_summary: Scaled forward pass, matching backward pass, elementwise product, normalize.
+editorial_approach: Scaling per step avoids the underflow that kills naive implementations at T around 300, and the scales cancel exactly in gamma - the numerically canonical treatment from Rabiner's tutorial.
+time_complexity: O(T S^2)
+space_complexity: O(T S)
+pitfalls:
+  - Backward must reuse the FORWARD scales
+  - Gamma must be re-normalized per step

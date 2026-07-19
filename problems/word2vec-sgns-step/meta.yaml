@@ -1,0 +1,13 @@
+title: Word2Vec Negative-Sampling Update
+difficulty: Hard
+category: NLP
+tags: [word2vec, embeddings, nlp]
+time_limit: 3
+memory_limit: 128000
+editorial_summary: Logistic gradients per pair, with the center gradient accumulated from PRE-update contexts.
+editorial_approach: SGNS replaces a |V|-way softmax with 1+k tiny logistic regressions - the trick that made training on billions of tokens feasible in 2013 and the reason the update order (accumulate first) is part of the spec.
+time_complexity: O(k d)
+space_complexity: O(d)
+pitfalls:
+  - Center gradient must use pre-update context vectors
+  - Positive gradient is sigmoid - 1, negatives just sigmoid

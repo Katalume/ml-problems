@@ -1,0 +1,13 @@
+title: Second-Order Leaf Weights and Split Gain
+difficulty: Hard
+category: Supervised Learning
+tags: [boosting, xgboost, optimization]
+time_limit: 3
+memory_limit: 128000
+editorial_summary: Three G/H aggregations plugged into the paper's equations 5 and 7.
+editorial_approach: This IS how XGBoost grows trees: every candidate split is scored by this gain in O(1) after prefix sums, and a negative gain (gamma too big) simply prunes the split - regularization as arithmetic.
+time_complexity: O(n)
+space_complexity: O(1)
+pitfalls:
+  - Gain compares against the UNSPLIT node's score
+  - The 0.5 factor and the minus gamma

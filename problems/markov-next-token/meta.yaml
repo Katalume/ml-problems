@@ -1,0 +1,13 @@
+title: Markov Chain Next-Token Prediction
+difficulty: Medium
+category: NLP
+tags: [language-models, markov-chains, nlp]
+time_limit: 3
+memory_limit: 128000
+editorial_summary: Successor Counter per context, argmax with alphabetical ties, corpus-mode fallback.
+editorial_approach: This IS a language model - just order-1. The fallback mirrors what production systems do for out-of-vocabulary contexts: back off to the unigram distribution.
+time_complexity: O(n + q)
+space_complexity: O(vocab^2)
+pitfalls:
+  - Last token has no successor - do not count it as a context
+  - Fallback uses the WHOLE corpus frequency

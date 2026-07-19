@@ -1,0 +1,13 @@
+title: Character N-Gram Profile
+difficulty: Easy
+category: NLP
+tags: [nlp, feature-engineering, text]
+time_limit: 3
+memory_limit: 128000
+editorial_summary: Normalize, filter, slide a window, count.
+editorial_approach: After stripping non-alphanumerics the remaining string yields len-n+1 windows; a Counter finishes the job. Profiles like these feed cosine similarity for language ID.
+time_complexity: O(len)
+space_complexity: O(distinct n-grams)
+pitfalls:
+  - Forgetting to strip non-alphanumerics BEFORE windowing
+  - Windows shorter than n at the tail

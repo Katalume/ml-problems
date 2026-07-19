@@ -1,0 +1,13 @@
+title: Inverted Dropout Mask
+difficulty: Medium
+category: Supervised Learning
+tags: [neural-networks, regularization, random]
+time_limit: 3
+memory_limit: 128000
+editorial_summary: One rng.random() per unit in order; survivors scale by 1/(1-p).
+editorial_approach: The 1/(1-p) rescale is what lets you deploy the network with dropout simply switched off - expectations already match. Draw order is part of the contract: one draw per unit, no skipping.
+time_complexity: O(n)
+space_complexity: O(n)
+pitfalls:
+  - Scaling at inference instead of training (classic vs inverted)
+  - Drawing the RNG conditionally breaks reproducibility

@@ -1,0 +1,13 @@
+title: Percentile with Linear Interpolation
+difficulty: Easy
+category: Data Preprocessing
+tags: [statistics, preprocessing]
+time_limit: 3
+memory_limit: 128000
+editorial_summary: Sort, compute the fractional rank r = p/100*(n-1), interpolate between the neighbours.
+editorial_approach: floor(r) and ceil(r) index the two straddling order statistics; weight by the fractional part of r. Edge percentiles 0 and 100 fall out naturally.
+time_complexity: O(n log n)
+space_complexity: O(n)
+pitfalls:
+  - Using r = p/100*n (off-by-one) instead of (n-1)
+  - Forgetting to sort first

@@ -1,0 +1,13 @@
+title: BM25 Document Ranking
+difficulty: Medium
+category: NLP
+tags: [information-retrieval, nlp, ranking]
+time_limit: 3
+memory_limit: 128000
+editorial_summary: Per-term idf and saturating tf, length-normalized.
+editorial_approach: Note the example: the spammy 'cat cat cat cat' doc does NOT score four times the normal one - the k1 saturation flattens repeated terms, the exact flaw of raw tf that BM25 fixed.
+time_complexity: O(total tokens)
+space_complexity: O(vocab)
+pitfalls:
+  - Duplicate query terms count once
+  - Sort ties by smaller doc index (round scores to 6 first)

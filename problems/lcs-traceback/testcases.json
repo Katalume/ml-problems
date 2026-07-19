@@ -1,0 +1,164 @@
+[
+ {
+  "input": "{\"a\":\"ABCBDAB\",\"b\":\"BDCABA\"}",
+  "expectedOutput": "{\"length\":4,\"lcs\":\"BCBA\"}",
+  "isPublic": true
+ },
+ {
+  "input": "{\"a\":\"DADBCBBA\",\"b\":\"ABCCCACCD\"}",
+  "expectedOutput": "{\"length\":4,\"lcs\":\"ABCA\"}",
+  "isPublic": true
+ },
+ {
+  "input": "{\"a\":\"AADCDDB\",\"b\":\"DCBDBD\"}",
+  "expectedOutput": "{\"length\":4,\"lcs\":\"DCDD\"}"
+ },
+ {
+  "input": "{\"a\":\"BBABDCABA\",\"b\":\"DBCBADB\"}",
+  "expectedOutput": "{\"length\":5,\"lcs\":\"BBADB\"}"
+ },
+ {
+  "input": "{\"a\":\"CCCDACABCBBDDCC\",\"b\":\"BAB\"}",
+  "expectedOutput": "{\"length\":2,\"lcs\":\"AB\"}"
+ },
+ {
+  "input": "{\"a\":\"DDACCDDBDBDCDBAD\",\"b\":\"CADCAAABABBABBCC\"}",
+  "expectedOutput": "{\"length\":6,\"lcs\":\"DABBBA\"}"
+ },
+ {
+  "input": "{\"a\":\"DDDDACBAACBDDDDB\",\"b\":\"CDD\"}",
+  "expectedOutput": "{\"length\":3,\"lcs\":\"CDD\"}"
+ },
+ {
+  "input": "{\"a\":\"DCCDCBA\",\"b\":\"DA\"}",
+  "expectedOutput": "{\"length\":2,\"lcs\":\"DA\"}"
+ },
+ {
+  "input": "{\"a\":\"CACACBDACCADCCBBB\",\"b\":\"AAAC\"}",
+  "expectedOutput": "{\"length\":4,\"lcs\":\"AAAC\"}"
+ },
+ {
+  "input": "{\"a\":\"ACAABACA\",\"b\":\"CABBDCCDDDDA\"}",
+  "expectedOutput": "{\"length\":5,\"lcs\":\"CABCA\"}"
+ },
+ {
+  "input": "{\"a\":\"ADDBDCAD\",\"b\":\"CA\"}",
+  "expectedOutput": "{\"length\":2,\"lcs\":\"CA\"}"
+ },
+ {
+  "input": "{\"a\":\"ACDB\",\"b\":\"DDACCBBBBACA\"}",
+  "expectedOutput": "{\"length\":3,\"lcs\":\"ACB\"}"
+ },
+ {
+  "input": "{\"a\":\"BDCBCAAAC\",\"b\":\"DBDBDDCCDA\"}",
+  "expectedOutput": "{\"length\":5,\"lcs\":\"BDCCA\"}"
+ },
+ {
+  "input": "{\"a\":\"CC\",\"b\":\"CDAC\"}",
+  "expectedOutput": "{\"length\":2,\"lcs\":\"CC\"}"
+ },
+ {
+  "input": "{\"a\":\"CABCA\",\"b\":\"BCCCCDACCACDCCC\"}",
+  "expectedOutput": "{\"length\":4,\"lcs\":\"CACA\"}"
+ },
+ {
+  "input": "{\"a\":\"BAA\",\"b\":\"BDDCCBCDCBCBDCA\"}",
+  "expectedOutput": "{\"length\":2,\"lcs\":\"BA\"}"
+ },
+ {
+  "input": "{\"a\":\"BDDAADADACACADDD\",\"b\":\"CDD\"}",
+  "expectedOutput": "{\"length\":3,\"lcs\":\"CDD\"}"
+ },
+ {
+  "input": "{\"a\":\"CCBBDAACCB\",\"b\":\"ADBDBCACBCBDA\"}",
+  "expectedOutput": "{\"length\":6,\"lcs\":\"CCBBDA\"}"
+ },
+ {
+  "input": "{\"a\":\"DBABBDBDABDCD\",\"b\":\"ADAACC\"}",
+  "expectedOutput": "{\"length\":4,\"lcs\":\"DAAC\"}"
+ },
+ {
+  "input": "{\"a\":\"AAAA\",\"b\":\"AAADABAABCBBCDC\"}",
+  "expectedOutput": "{\"length\":4,\"lcs\":\"AAAA\"}"
+ },
+ {
+  "input": "{\"a\":\"CCCCC\",\"b\":\"DCAAADBBBDDDBC\"}",
+  "expectedOutput": "{\"length\":2,\"lcs\":\"CC\"}"
+ },
+ {
+  "input": "{\"a\":\"ADDDBBDACBBCCBDBD\",\"b\":\"BACDDCACA\"}",
+  "expectedOutput": "{\"length\":5,\"lcs\":\"ADDAC\"}"
+ },
+ {
+  "input": "{\"a\":\"CB\",\"b\":\"DDACBAC\"}",
+  "expectedOutput": "{\"length\":2,\"lcs\":\"CB\"}"
+ },
+ {
+  "input": "{\"a\":\"DACCBDDDCBADAAB\",\"b\":\"CAACAC\"}",
+  "expectedOutput": "{\"length\":4,\"lcs\":\"CAAA\"}"
+ },
+ {
+  "input": "{\"a\":\"AABDC\",\"b\":\"CCACDCDDBBAAAA\"}",
+  "expectedOutput": "{\"length\":3,\"lcs\":\"ADC\"}"
+ },
+ {
+  "input": "{\"a\":\"DAACCBBBBAAACDD\",\"b\":\"AADABADD\"}",
+  "expectedOutput": "{\"length\":6,\"lcs\":\"DABADD\"}"
+ },
+ {
+  "input": "{\"a\":\"AABADCCBCB\",\"b\":\"DCBCBCAC\"}",
+  "expectedOutput": "{\"length\":5,\"lcs\":\"DCCBC\"}"
+ },
+ {
+  "input": "{\"a\":\"AABAABBBCCCAD\",\"b\":\"CB\"}",
+  "expectedOutput": "{\"length\":1,\"lcs\":\"B\"}"
+ },
+ {
+  "input": "{\"a\":\"DABDCCD\",\"b\":\"DDBADD\"}",
+  "expectedOutput": "{\"length\":4,\"lcs\":\"DADD\"}"
+ },
+ {
+  "input": "{\"a\":\"ADDA\",\"b\":\"DDDCDD\"}",
+  "expectedOutput": "{\"length\":2,\"lcs\":\"DD\"}"
+ },
+ {
+  "input": "{\"a\":\"DCD\",\"b\":\"CAC\"}",
+  "expectedOutput": "{\"length\":1,\"lcs\":\"C\"}"
+ },
+ {
+  "input": "{\"a\":\"BDDBCBADDCCA\",\"b\":\"BDCCBCDADDADBDC\"}",
+  "expectedOutput": "{\"length\":8,\"lcs\":\"BDBCADDC\"}"
+ },
+ {
+  "input": "{\"a\":\"AAABADABBDAA\",\"b\":\"BBDBDBACABADB\"}",
+  "expectedOutput": "{\"length\":6,\"lcs\":\"AABADB\"}"
+ },
+ {
+  "input": "{\"a\":\"DCCAAADDCABDBAACD\",\"b\":\"DBCACBDBABADA\"}",
+  "expectedOutput": "{\"length\":10,\"lcs\":\"DCACBDBAAD\"}"
+ },
+ {
+  "input": "{\"a\":\"BDCBDDADDBACC\",\"b\":\"CADABADBA\"}",
+  "expectedOutput": "{\"length\":6,\"lcs\":\"DBADBA\"}"
+ },
+ {
+  "input": "{\"a\":\"DACABDCBADDAAADAC\",\"b\":\"CADCDB\"}",
+  "expectedOutput": "{\"length\":5,\"lcs\":\"CADCB\"}"
+ },
+ {
+  "input": "{\"a\":\"ABBA\",\"b\":\"DCDCDAD\"}",
+  "expectedOutput": "{\"length\":1,\"lcs\":\"A\"}"
+ },
+ {
+  "input": "{\"a\":\"CBB\",\"b\":\"ADDBDC\"}",
+  "expectedOutput": "{\"length\":1,\"lcs\":\"C\"}"
+ },
+ {
+  "input": "{\"a\":\"CDCAAAABDDBCDC\",\"b\":\"DCBCCBDBCCCBD\"}",
+  "expectedOutput": "{\"length\":7,\"lcs\":\"CCBDBCD\"}"
+ },
+ {
+  "input": "{\"a\":\"ADBCACDCDCADCD\",\"b\":\"BABADCADCAB\"}",
+  "expectedOutput": "{\"length\":8,\"lcs\":\"ABADCDCA\"}"
+ }
+]

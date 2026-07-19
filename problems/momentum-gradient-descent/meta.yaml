@@ -1,0 +1,13 @@
+title: Gradient Descent with Momentum
+difficulty: Medium
+category: Supervised Learning
+tags: [optimization, neural-networks]
+time_limit: 3
+memory_limit: 128000
+editorial_summary: The two-line momentum update, iterated.
+editorial_approach: The minimum sits at x = -b/a (here 2.0). Watch the trajectory overshoot and oscillate before settling - the signature of momentum that plain GD never shows.
+time_complexity: O(steps)
+space_complexity: O(1)
+pitfalls:
+  - Update order: velocity first, then position
+  - Applying beta to the gradient instead of the velocity

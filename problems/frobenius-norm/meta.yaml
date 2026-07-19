@@ -1,0 +1,13 @@
+title: Frobenius Norm and Matrix Distance
+difficulty: Easy
+category: Data Preprocessing
+tags: [linear-algebra, numpy]
+time_limit: 3
+memory_limit: 128000
+editorial_summary: Flatten mentally: it is the vector L2 norm applied to all entries.
+editorial_approach: ||A-B||_F is exactly the RMSE times sqrt(mn) of the entries, which is why 'minimise Frobenius error' and 'minimise squared reconstruction error' are the same objective.
+time_complexity: O(mn)
+space_complexity: O(1)
+pitfalls:
+  - Summing without squaring
+  - Rounding before the square root

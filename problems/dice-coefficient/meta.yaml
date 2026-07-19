@@ -1,0 +1,13 @@
+title: Dice Coefficient
+difficulty: Easy
+category: Model Evaluation
+tags: [similarity, computer-vision, metrics]
+time_limit: 3
+memory_limit: 128000
+editorial_summary: Count joint positives and each mask's positives; 2i/(a+b) with the empty convention.
+editorial_approach: Dice equals F1 computed on the positive pixels, which is why segmentation papers report it: it balances missed pixels against false pixels.
+time_complexity: O(n)
+space_complexity: O(1)
+pitfalls:
+  - Confusing Dice with Jaccard (they are monotonic transforms)
+  - Empty-empty convention

@@ -1,0 +1,36 @@
+[
+ {
+  "input": "{\"text\":\"The cat sat on the mat\",\"stopwords\":[\"the\",\"on\"]}",
+  "expectedOutput": "{\"tokens\":[\"cat\",\"sat\",\"mat\"],\"removed_ratio\":0.5}",
+  "isPublic": true
+ },
+ {
+  "input": "{\"text\":\"ml model cat dog fast cat\",\"stopwords\":[\"the\",\"a\",\"of\"]}",
+  "expectedOutput": "{\"tokens\":[\"ml\",\"model\",\"cat\",\"dog\",\"fast\",\"cat\"],\"removed_ratio\":0.0}",
+  "isPublic": true
+ },
+ {
+  "input": "{\"text\":\"ml model ml a data the model of cat a the fast runs runs data runs data\",\"stopwords\":[\"the\",\"a\",\"of\"]}",
+  "expectedOutput": "{\"tokens\":[\"ml\",\"model\",\"ml\",\"data\",\"model\",\"cat\",\"fast\",\"runs\",\"runs\",\"data\",\"runs\",\"data\"],\"removed_ratio\":0.2941}"
+ },
+ {
+  "input": "{\"text\":\"fast dog data of runs of dog of model of ml dog\",\"stopwords\":[\"the\",\"a\",\"of\"]}",
+  "expectedOutput": "{\"tokens\":[\"fast\",\"dog\",\"data\",\"runs\",\"dog\",\"model\",\"ml\",\"dog\"],\"removed_ratio\":0.3333}"
+ },
+ {
+  "input": "{\"text\":\"model model fast runs of fast cat a the model ml a ml dog of\",\"stopwords\":[\"the\",\"a\",\"of\"]}",
+  "expectedOutput": "{\"tokens\":[\"model\",\"model\",\"fast\",\"runs\",\"fast\",\"cat\",\"model\",\"ml\",\"ml\",\"dog\"],\"removed_ratio\":0.3333}"
+ },
+ {
+  "input": "{\"text\":\"the the fast fast runs data model data a data dog of model runs data of cat\",\"stopwords\":[\"the\",\"a\",\"of\"]}",
+  "expectedOutput": "{\"tokens\":[\"fast\",\"fast\",\"runs\",\"data\",\"model\",\"data\",\"data\",\"dog\",\"model\",\"runs\",\"data\",\"cat\"],\"removed_ratio\":0.2941}"
+ },
+ {
+  "input": "{\"text\":\"dog of a dog a dog data cat dog fast of runs cat fast of dog the runs runs ml data of runs runs data\",\"stopwords\":[\"the\",\"a\",\"of\"]}",
+  "expectedOutput": "{\"tokens\":[\"dog\",\"dog\",\"dog\",\"data\",\"cat\",\"dog\",\"fast\",\"runs\",\"cat\",\"fast\",\"dog\",\"runs\",\"runs\",\"ml\",\"data\",\"runs\",\"runs\",\"data\"],\"removed_ratio\":0.28}"
+ },
+ {
+  "input": "{\"text\":\"model dog cat the runs runs fast ml fast model dog ml the a cat ml fast dog model runs fast the fast cat dog data runs data dog ml model data ml fast\",\"stopwords\":[\"the\",\"a\",\"of\"]}",
+  "expectedOutput": "{\"tokens\":[\"model\",\"dog\",\"cat\",\"runs\",\"runs\",\"fast\",\"ml\",\"fast\",\"model\",\"dog\",\"ml\",\"cat\",\"ml\",\"fast\",\"dog\",\"model\",\"runs\",\"fast\",\"fast\",\"cat\",\"dog\",\"data\",\"runs\",\"data\",\"dog\",\"ml\",\"model\",\"data\",\"ml\",\"fast\"],\"removed_ratio\":0.1176}"
+ }
+]

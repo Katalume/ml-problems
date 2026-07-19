@@ -1,0 +1,13 @@
+title: Binary Log Loss
+difficulty: Easy
+category: Model Evaluation
+tags: [metrics, classification, probability]
+time_limit: 3
+memory_limit: 128000
+editorial_summary: Clip, sum the two log terms, negate the mean.
+editorial_approach: A confident wrong prediction (p=0.99 for a true 0) costs ln(100) alone - log loss is the metric that makes overconfidence expensive, unlike accuracy.
+time_complexity: O(n)
+space_complexity: O(1)
+pitfalls:
+  - No clipping: ln(0) is -infinity
+  - Sign error on the negation

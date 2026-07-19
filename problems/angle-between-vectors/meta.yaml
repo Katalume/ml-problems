@@ -1,0 +1,13 @@
+title: Angle Between Vectors
+difficulty: Easy
+category: Data Preprocessing
+tags: [linear-algebra, geometry, similarity]
+time_limit: 3
+memory_limit: 128000
+editorial_summary: Normalized dot product, clipped, arccos, degrees.
+editorial_approach: The clip matters: floating-point can push the cosine to 1.0000000002 and arccos of that is NaN - a real production bug this exercise bakes in as a habit.
+time_complexity: O(n)
+space_complexity: O(1)
+pitfalls:
+  - No clipping before arccos
+  - Returning radians instead of degrees

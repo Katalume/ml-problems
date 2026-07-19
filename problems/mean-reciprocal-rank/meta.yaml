@@ -1,0 +1,13 @@
+title: Mean Reciprocal Rank
+difficulty: Medium
+category: Model Evaluation
+tags: [ranking, metrics, information-retrieval]
+time_limit: 3
+memory_limit: 128000
+editorial_summary: First-hit position per query, reciprocal, average.
+editorial_approach: MRR is brutally top-heavy by design: rank 1 scores 1.0 but rank 4 already only 0.25 - matching how users actually abandon result lists.
+time_complexity: O(total items)
+space_complexity: O(R)
+pitfalls:
+  - 0 contribution when nothing relevant is ranked
+  - 1-based rank

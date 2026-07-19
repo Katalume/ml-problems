@@ -1,0 +1,13 @@
+title: K-Medoids Assignment and Cost
+difficulty: Medium
+category: Unsupervised Learning
+tags: [clustering, kmedoids]
+time_limit: 3
+memory_limit: 128000
+editorial_summary: Nearest-medoid assignment with list-order ties, absolute-distance cost.
+editorial_approach: PAM's swap step compares exactly this cost before and after trying a medoid exchange - implementing the assignment/cost primitive is 80% of implementing PAM.
+time_complexity: O(nk)
+space_complexity: O(n)
+pitfalls:
+  - Squared distances (that is k-means) instead of distances
+  - Ties resolve by medoid LIST order, not index value

@@ -1,0 +1,13 @@
+title: Layer Normalization Forward Pass
+difficulty: Medium
+category: Supervised Learning
+tags: [neural-networks, normalization, transformers]
+time_limit: 3
+memory_limit: 128000
+editorial_summary: Row-wise standardization, shared affine parameters.
+editorial_approach: Same code as batch norm with the axis flipped - and that flip is why layer norm works with batch size 1 and variable-length sequences, the regime transformers live in.
+time_complexity: O(nd)
+space_complexity: O(1)
+pitfalls:
+  - Normalizing columns instead of rows
+  - Affine parameters are per FEATURE, shared across rows

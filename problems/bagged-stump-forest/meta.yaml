@@ -1,0 +1,13 @@
+title: Bagged Forest of Decision Stumps
+difficulty: Hard
+category: Supervised Learning
+tags: [ensembles, bagging, random]
+time_limit: 8
+memory_limit: 128000
+editorial_summary: Seeded bootstrap loop around the stump-fitting primitive, then a plurality vote.
+editorial_approach: Each stump sees a slightly different world (about 63% of unique rows per bootstrap), so their errors decorrelate; the vote averages the noise away - the entire random-forest idea minus feature subsampling.
+time_complexity: O(T d n^2)
+space_complexity: O(T)
+pitfalls:
+  - The bootstrap draw order is part of the contract
+  - Stumps fit on the SAMPLE, errors measured on the SAMPLE

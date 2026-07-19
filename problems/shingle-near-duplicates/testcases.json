@@ -1,0 +1,92 @@
+[
+ {
+  "input": "{\"docs\":[\"the quick brown fox jumps\",\"the quick brown fox leaps\",\"completely different text here\"],\"k\":3,\"threshold\":0.3}",
+  "expectedOutput": "[[0,1]]",
+  "isPublic": true
+ },
+ {
+  "input": "{\"docs\":[\"the quick brown fox\",\"the quick brown fox jumps over the lazy\",\"brown over lazy the jumps the dog\",\"the quick brown fox\",\"over over the quick brown\",\"fox jumps brown over dog the the quick\",\"the quick brown fox jumps over\"],\"k\":3,\"threshold\":0.31}",
+  "expectedOutput": "[[0,1],[0,3],[0,6],[1,3],[1,6],[3,6]]",
+  "isPublic": true
+ },
+ {
+  "input": "{\"docs\":[\"the quick brown fox jumps over\",\"the brown the the over lazy jumps\",\"the quick brown fox jumps\",\"brown brown over dog over over\",\"the quick brown fox jumps\",\"dog quick quick brown lazy the over\",\"the quick brown fox jumps over\"],\"k\":3,\"threshold\":0.27}",
+  "expectedOutput": "[[0,2],[0,4],[0,6],[2,4],[2,6],[4,6]]"
+ },
+ {
+  "input": "{\"docs\":[\"the quick brown fox jumps over the lazy\",\"fox jumps over lazy brown\",\"the quick brown fox jumps over the\"],\"k\":2,\"threshold\":0.21}",
+  "expectedOutput": "[[0,1],[0,2],[1,2]]"
+ },
+ {
+  "input": "{\"docs\":[\"the over the quick\",\"the quick brown fox jumps\",\"lazy lazy brown the\"],\"k\":3,\"threshold\":0.36}",
+  "expectedOutput": "[]"
+ },
+ {
+  "input": "{\"docs\":[\"the quick brown fox\",\"the quick brown fox jumps over\",\"the quick brown fox jumps over the lazy\",\"the quick brown fox jumps over the\",\"the quick brown fox jumps\",\"the quick brown fox jumps\",\"fox over fox jumps\"],\"k\":2,\"threshold\":0.41}",
+  "expectedOutput": "[[0,1],[0,2],[0,3],[0,4],[0,5],[1,2],[1,3],[1,4],[1,5],[2,3],[2,4],[2,5],[3,4],[3,5],[4,5]]"
+ },
+ {
+  "input": "{\"docs\":[\"the quick brown fox jumps over the lazy\",\"the quick brown fox jumps over\",\"dog the over brown quick fox jumps brown\",\"over lazy over jumps quick the lazy quick\",\"the quick brown fox\",\"lazy lazy dog quick\"],\"k\":2,\"threshold\":0.31}",
+  "expectedOutput": "[[0,1],[0,4],[1,4]]"
+ },
+ {
+  "input": "{\"docs\":[\"the dog the quick\",\"the quick brown fox jumps over the\",\"the quick brown fox jumps over the lazy\",\"the quick brown fox\"],\"k\":2,\"threshold\":0.35}",
+  "expectedOutput": "[[1,2],[1,3],[2,3]]"
+ },
+ {
+  "input": "{\"docs\":[\"the quick brown fox jumps over the lazy\",\"the quick brown fox jumps over\",\"quick fox the lazy fox fox\"],\"k\":3,\"threshold\":0.33}",
+  "expectedOutput": "[[0,1]]"
+ },
+ {
+  "input": "{\"docs\":[\"the quick brown fox jumps over the\",\"dog brown quick brown brown jumps\",\"the quick brown fox jumps over the lazy\",\"the quick brown fox jumps over the lazy\",\"the jumps lazy dog\"],\"k\":2,\"threshold\":0.36}",
+  "expectedOutput": "[[0,2],[0,3],[2,3]]"
+ },
+ {
+  "input": "{\"docs\":[\"the quick brown fox jumps over the lazy\",\"over jumps dog the dog lazy\",\"dog the the dog the quick\",\"the brown lazy quick quick dog over lazy\",\"quick jumps quick over over\",\"lazy quick brown the\",\"the quick brown fox jumps\"],\"k\":2,\"threshold\":0.48}",
+  "expectedOutput": "[[0,6]]"
+ },
+ {
+  "input": "{\"docs\":[\"brown dog brown the dog the fox\",\"the quick brown fox jumps over the lazy\",\"the quick brown fox jumps over the lazy\",\"the quick brown fox\",\"over lazy the jumps quick brown quick\",\"the quick brown fox\",\"the quick brown fox jumps over\"],\"k\":2,\"threshold\":0.48}",
+  "expectedOutput": "[[1,2],[1,6],[2,6],[3,5],[3,6],[5,6]]"
+ },
+ {
+  "input": "{\"docs\":[\"over over fox lazy dog the\",\"dog dog brown dog fox over dog brown\",\"the quick brown fox jumps over the lazy\",\"the quick brown fox\",\"brown quick dog the\"],\"k\":3,\"threshold\":0.26}",
+  "expectedOutput": "[[2,3]]"
+ },
+ {
+  "input": "{\"docs\":[\"quick over the the the the dog\",\"the quick brown fox jumps over the lazy\",\"brown fox lazy dog\",\"the jumps over the jumps the brown fox\",\"dog quick fox jumps lazy the brown brown\"],\"k\":2,\"threshold\":0.32}",
+  "expectedOutput": "[]"
+ },
+ {
+  "input": "{\"docs\":[\"over quick quick brown the quick\",\"dog dog quick lazy the\",\"the quick brown fox jumps\",\"the quick brown fox jumps over the\",\"fox the fox the the dog quick\",\"the lazy dog over fox dog\"],\"k\":3,\"threshold\":0.52}",
+  "expectedOutput": "[[2,3]]"
+ },
+ {
+  "input": "{\"docs\":[\"over fox the lazy dog\",\"over dog the quick fox over quick\",\"the brown lazy lazy lazy quick\",\"the quick brown fox jumps over\",\"jumps lazy the jumps the lazy dog lazy\"],\"k\":2,\"threshold\":0.22}",
+  "expectedOutput": "[[0,4]]"
+ },
+ {
+  "input": "{\"docs\":[\"the quick brown fox jumps over the\",\"the quick brown fox jumps over\",\"jumps brown quick fox\",\"the dog brown brown jumps the lazy dog\"],\"k\":3,\"threshold\":0.51}",
+  "expectedOutput": "[[0,1]]"
+ },
+ {
+  "input": "{\"docs\":[\"the quick brown fox jumps over the\",\"the quick brown fox jumps over\",\"the jumps the dog fox\",\"brown quick fox lazy brown lazy brown lazy\",\"over lazy fox the jumps\",\"over over brown fox lazy lazy fox\",\"brown jumps fox the quick over\"],\"k\":3,\"threshold\":0.22}",
+  "expectedOutput": "[[0,1]]"
+ },
+ {
+  "input": "{\"docs\":[\"the quick brown fox\",\"over jumps brown jumps\",\"jumps the brown quick\"],\"k\":3,\"threshold\":0.34}",
+  "expectedOutput": "[]"
+ },
+ {
+  "input": "{\"docs\":[\"dog fox the the dog dog\",\"fox dog quick quick brown the dog quick\",\"the quick brown fox jumps over\"],\"k\":3,\"threshold\":0.34}",
+  "expectedOutput": "[]"
+ },
+ {
+  "input": "{\"docs\":[\"jumps brown over dog brown\",\"lazy the over lazy dog quick\",\"the quick brown fox\",\"the quick brown fox jumps over the lazy\",\"the quick brown fox jumps over\"],\"k\":2,\"threshold\":0.44}",
+  "expectedOutput": "[[2,4],[3,4]]"
+ },
+ {
+  "input": "{\"docs\":[\"the quick brown fox jumps\",\"the quick brown fox\",\"the quick brown fox jumps over the lazy\",\"the quick brown fox jumps over\",\"the quick brown fox jumps over\",\"the quick quick jumps fox\"],\"k\":3,\"threshold\":0.22}",
+  "expectedOutput": "[[0,1],[0,2],[0,3],[0,4],[1,2],[1,3],[1,4],[2,3],[2,4],[3,4]]"
+ }
+]

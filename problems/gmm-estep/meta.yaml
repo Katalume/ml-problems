@@ -1,0 +1,13 @@
+title: GMM E-Step Responsibilities
+difficulty: Medium
+category: Unsupervised Learning
+tags: [em, gmm, probability]
+time_limit: 3
+memory_limit: 128000
+editorial_summary: Weighted density ratio per point.
+editorial_approach: Responsibilities are posterior probabilities via Bayes' rule with the mixture weights as priors; the M-step then just takes responsibility-weighted averages - the whole of EM in two moves.
+time_complexity: O(n)
+space_complexity: O(1)
+pitfalls:
+  - Forgetting the mixture weights
+  - Density formula constants

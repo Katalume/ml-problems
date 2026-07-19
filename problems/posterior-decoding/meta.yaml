@@ -1,0 +1,13 @@
+title: HMM Posterior Decoding
+difficulty: Hard
+category: NLP
+tags: [hmm, dynamic-programming, probability]
+time_limit: 3
+memory_limit: 128000
+editorial_summary: Forward-backward gammas, then a per-step argmax.
+editorial_approach: Posterior decoding minimizes the EXPECTED number of state errors while Viterbi maximizes whole-path probability - posterior decoding may even output a transition of probability zero, a classic exam question this problem makes concrete.
+time_complexity: O(T S^2)
+space_complexity: O(T S)
+pitfalls:
+  - Backward pass must reuse the forward scaling factors
+  - Per-step ties -> smaller state (strict >)

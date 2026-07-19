@@ -1,0 +1,13 @@
+title: Stopword Filtering
+difficulty: Easy
+category: NLP
+tags: [nlp, preprocessing, text]
+time_limit: 3
+memory_limit: 128000
+editorial_summary: Tokenize, filter against a set, track counts.
+editorial_approach: Membership tests against a set are O(1); the removed ratio is a quick sanity metric for whether your stopword list is eating the corpus.
+time_complexity: O(n)
+space_complexity: O(n)
+pitfalls:
+  - List membership instead of a set on large stopword lists
+  - Ratio of an empty token stream

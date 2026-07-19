@@ -1,0 +1,13 @@
+title: Manhattan and Chebyshev Distances
+difficulty: Easy
+category: Data Preprocessing
+tags: [distance, knn]
+time_limit: 3
+memory_limit: 128000
+editorial_summary: One pass accumulating the sum and the max of absolute differences.
+editorial_approach: L1 and L-infinity are the two extreme Minkowski norms; k-NN behaviour can change materially when you swap them in.
+time_complexity: O(n)
+space_complexity: O(1)
+pitfalls:
+  - Squaring instead of absolute values
+  - Max of signed instead of absolute differences

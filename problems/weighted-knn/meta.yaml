@@ -1,0 +1,13 @@
+title: Distance-Weighted KNN
+difficulty: Medium
+category: Supervised Learning
+tags: [knn, classification]
+time_limit: 3
+memory_limit: 128000
+editorial_summary: Sort (distance, index), take k, accumulate 1/(d+eps) per label, argmax with smallest-label ties.
+editorial_approach: The epsilon guard keeps an exact-match neighbour (distance 0) from dividing by zero while still dominating the vote, and the two tie rules make every answer unique.
+time_complexity: O(m n log n)
+space_complexity: O(n)
+pitfalls:
+  - Missing the epsilon on zero distances
+  - Vote ties must go to the SMALLEST label

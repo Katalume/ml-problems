@@ -1,0 +1,13 @@
+title: Missing-Value Indicator Features
+difficulty: Easy
+category: Data Preprocessing
+tags: [missing-data, feature-engineering]
+time_limit: 3
+memory_limit: 128000
+editorial_summary: Two passes: fill nulls with 0, emit 1 where a null was.
+editorial_approach: Imputation alone destroys the missingness signal; the indicator column preserves it so a downstream model can learn 'missing income' as its own feature.
+time_complexity: O(rc)
+space_complexity: O(rc)
+pitfalls:
+  - Indicator marking presence instead of absence
+  - Losing column order

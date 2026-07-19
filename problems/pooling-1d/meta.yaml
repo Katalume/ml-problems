@@ -1,0 +1,13 @@
+title: 1-D Max and Average Pooling
+difficulty: Medium
+category: Supervised Learning
+tags: [neural-networks, cnn]
+time_limit: 3
+memory_limit: 128000
+editorial_summary: Two aggregations over the same window sweep.
+editorial_approach: Max pooling gives translation tolerance (the feature fired SOMEWHERE in the window); average pooling preserves magnitude information - modern nets often end with a single global average pool.
+time_complexity: O(windows * k)
+space_complexity: O(1)
+pitfalls:
+  - Window count floor((n-k)/s)+1
+  - Windows never cross the signal end

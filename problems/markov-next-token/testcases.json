@@ -1,0 +1,92 @@
+[
+ {
+  "input": "{\"tokens\":[\"the\",\"cat\",\"sat\",\"the\",\"cat\",\"ran\"],\"queries\":[\"cat\",\"the\",\"dog\"]}",
+  "expectedOutput": "[\"ran\",\"cat\",\"cat\"]",
+  "isPublic": true
+ },
+ {
+  "input": "{\"tokens\":[\"sat\",\"cat\",\"sat\",\"cat\",\"fast\",\"a\",\"cat\",\"sat\",\"a\",\"cat\",\"a\",\"dog\",\"cat\",\"cat\",\"slow\",\"ran\",\"slow\",\"sat\",\"cat\",\"the\",\"sat\",\"the\",\"slow\",\"dog\",\"dog\",\"slow\",\"fast\",\"fast\",\"cat\",\"slow\",\"fast\",\"sat\",\"cat\",\"cat\",\"dog\",\"slow\",\"fast\",\"ran\",\"dog\"],\"queries\":[\"fast\",\"slow\",\"ran\",\"a\"]}",
+  "expectedOutput": "[\"a\",\"fast\",\"dog\",\"cat\"]",
+  "isPublic": true
+ },
+ {
+  "input": "{\"tokens\":[\"dog\",\"sat\",\"dog\",\"dog\",\"fast\",\"a\",\"fast\",\"fast\",\"slow\",\"sat\",\"fast\",\"fast\",\"a\",\"ran\",\"slow\",\"slow\",\"cat\",\"fast\",\"dog\",\"ran\",\"ran\",\"dog\",\"a\",\"fast\",\"dog\",\"cat\",\"cat\",\"slow\",\"dog\",\"the\",\"cat\",\"a\",\"dog\",\"sat\",\"slow\"],\"queries\":[\"ran\",\"dog\",\"the\",\"ran\"]}",
+  "expectedOutput": "[\"dog\",\"sat\",\"cat\",\"dog\"]"
+ },
+ {
+  "input": "{\"tokens\":[\"the\",\"dog\",\"the\",\"dog\",\"the\",\"dog\",\"ran\",\"ran\",\"slow\",\"ran\",\"dog\",\"the\",\"dog\",\"fast\",\"cat\",\"cat\",\"cat\",\"dog\",\"dog\",\"dog\",\"dog\",\"dog\",\"slow\",\"a\",\"a\",\"slow\",\"a\",\"the\",\"a\",\"the\",\"a\",\"a\",\"a\",\"a\",\"slow\",\"dog\"],\"queries\":[\"cat\",\"slow\",\"ran\",\"slow\"]}",
+  "expectedOutput": "[\"cat\",\"a\",\"dog\",\"a\"]"
+ },
+ {
+  "input": "{\"tokens\":[\"fast\",\"sat\",\"cat\",\"the\",\"fast\",\"cat\",\"a\",\"dog\",\"a\",\"sat\",\"a\",\"slow\",\"the\",\"slow\",\"fast\"],\"queries\":[\"ran\",\"fast\",\"zzz\",\"the\"]}",
+  "expectedOutput": "[\"a\",\"cat\",\"a\",\"fast\"]"
+ },
+ {
+  "input": "{\"tokens\":[\"sat\",\"ran\",\"the\",\"sat\",\"cat\",\"cat\",\"fast\",\"fast\",\"ran\",\"slow\",\"cat\",\"sat\",\"dog\",\"fast\",\"fast\",\"dog\",\"fast\",\"the\",\"dog\",\"fast\",\"sat\",\"fast\",\"a\"],\"queries\":[\"dog\",\"slow\",\"zzz\",\"a\"]}",
+  "expectedOutput": "[\"fast\",\"cat\",\"fast\",\"fast\"]"
+ },
+ {
+  "input": "{\"tokens\":[\"ran\",\"sat\",\"slow\",\"dog\",\"cat\",\"slow\",\"cat\",\"dog\",\"fast\",\"a\",\"ran\",\"cat\",\"the\",\"slow\",\"fast\",\"a\",\"cat\",\"cat\",\"dog\",\"the\",\"a\",\"sat\",\"a\",\"dog\",\"cat\",\"a\",\"sat\",\"ran\"],\"queries\":[\"fast\",\"sat\",\"dog\",\"cat\"]}",
+  "expectedOutput": "[\"a\",\"a\",\"cat\",\"dog\"]"
+ },
+ {
+  "input": "{\"tokens\":[\"the\",\"sat\",\"sat\",\"the\",\"sat\",\"dog\",\"fast\",\"a\",\"dog\",\"a\",\"cat\",\"ran\",\"dog\",\"ran\",\"dog\",\"sat\",\"fast\",\"slow\",\"sat\",\"sat\",\"slow\",\"slow\",\"sat\",\"cat\",\"cat\",\"the\",\"ran\",\"sat\",\"fast\",\"dog\",\"the\",\"cat\",\"cat\",\"cat\",\"the\",\"sat\",\"dog\",\"slow\",\"dog\",\"dog\",\"slow\",\"sat\",\"slow\"],\"queries\":[\"cat\",\"slow\",\"cat\",\"cat\"]}",
+  "expectedOutput": "[\"cat\",\"sat\",\"cat\",\"cat\"]"
+ },
+ {
+  "input": "{\"tokens\":[\"fast\",\"the\",\"a\",\"ran\",\"fast\",\"dog\",\"a\",\"the\",\"sat\"],\"queries\":[\"fast\",\"a\",\"zzz\",\"ran\"]}",
+  "expectedOutput": "[\"dog\",\"ran\",\"a\",\"fast\"]"
+ },
+ {
+  "input": "{\"tokens\":[\"the\",\"slow\",\"cat\",\"a\",\"the\",\"dog\",\"slow\",\"cat\",\"slow\",\"cat\",\"ran\",\"slow\",\"a\",\"the\",\"slow\",\"sat\",\"ran\",\"sat\",\"slow\",\"dog\",\"slow\",\"ran\",\"sat\",\"cat\",\"ran\",\"sat\",\"fast\",\"cat\",\"cat\",\"ran\",\"slow\",\"the\",\"the\"],\"queries\":[\"ran\",\"the\",\"the\",\"ran\"]}",
+  "expectedOutput": "[\"sat\",\"slow\",\"slow\",\"sat\"]"
+ },
+ {
+  "input": "{\"tokens\":[\"dog\",\"fast\",\"slow\",\"sat\",\"a\",\"ran\",\"fast\",\"sat\",\"fast\",\"fast\",\"fast\",\"fast\",\"cat\",\"ran\",\"a\",\"dog\",\"dog\",\"fast\",\"dog\",\"the\",\"dog\",\"sat\",\"fast\",\"sat\",\"fast\",\"fast\",\"the\",\"slow\"],\"queries\":[\"the\",\"the\",\"slow\",\"sat\"]}",
+  "expectedOutput": "[\"dog\",\"dog\",\"sat\",\"fast\"]"
+ },
+ {
+  "input": "{\"tokens\":[\"sat\",\"dog\",\"a\",\"the\",\"the\",\"fast\",\"sat\",\"ran\",\"sat\",\"the\",\"sat\",\"cat\",\"sat\",\"the\",\"sat\",\"slow\",\"sat\",\"dog\",\"a\",\"slow\",\"cat\",\"dog\",\"dog\",\"dog\",\"the\",\"a\",\"fast\",\"a\",\"fast\",\"a\",\"sat\",\"cat\",\"the\",\"dog\",\"sat\",\"a\",\"sat\",\"ran\"],\"queries\":[\"the\",\"dog\",\"slow\",\"fast\"]}",
+  "expectedOutput": "[\"sat\",\"a\",\"cat\",\"a\"]"
+ },
+ {
+  "input": "{\"tokens\":[\"cat\",\"fast\",\"sat\",\"slow\",\"sat\",\"the\",\"fast\",\"dog\",\"sat\",\"dog\",\"dog\",\"ran\",\"fast\",\"the\",\"ran\",\"sat\",\"dog\",\"fast\",\"slow\",\"slow\",\"fast\",\"the\",\"ran\",\"a\",\"a\",\"fast\",\"dog\",\"ran\",\"slow\",\"sat\",\"fast\",\"dog\",\"cat\",\"a\",\"the\",\"the\",\"the\"],\"queries\":[\"sat\",\"a\",\"the\",\"fast\"]}",
+  "expectedOutput": "[\"dog\",\"a\",\"ran\",\"dog\"]"
+ },
+ {
+  "input": "{\"tokens\":[\"dog\",\"the\",\"ran\",\"dog\",\"sat\",\"the\",\"cat\",\"slow\",\"fast\",\"slow\",\"the\",\"slow\",\"ran\",\"a\",\"cat\",\"slow\",\"a\",\"the\",\"ran\",\"the\",\"dog\",\"ran\",\"dog\",\"sat\",\"fast\",\"sat\",\"a\",\"cat\",\"sat\",\"the\",\"slow\",\"the\",\"a\",\"a\",\"a\",\"ran\",\"sat\",\"sat\",\"the\"],\"queries\":[\"cat\",\"sat\",\"the\",\"sat\"]}",
+  "expectedOutput": "[\"slow\",\"the\",\"ran\",\"the\"]"
+ },
+ {
+  "input": "{\"tokens\":[\"the\",\"the\",\"slow\",\"ran\",\"dog\",\"the\",\"a\",\"the\",\"ran\",\"cat\",\"the\",\"the\",\"the\",\"slow\",\"fast\",\"sat\",\"dog\",\"fast\",\"the\",\"the\",\"fast\",\"dog\",\"a\",\"dog\",\"dog\",\"ran\",\"slow\",\"cat\",\"a\",\"fast\",\"the\",\"a\",\"cat\"],\"queries\":[\"zzz\",\"sat\",\"sat\",\"dog\"]}",
+  "expectedOutput": "[\"the\",\"dog\",\"dog\",\"a\"]"
+ },
+ {
+  "input": "{\"tokens\":[\"the\",\"dog\",\"ran\",\"the\",\"the\",\"sat\",\"ran\",\"cat\",\"sat\",\"slow\",\"the\",\"slow\",\"the\",\"sat\",\"cat\",\"fast\",\"cat\",\"slow\",\"fast\",\"sat\",\"slow\",\"slow\",\"sat\",\"dog\",\"ran\",\"slow\",\"the\",\"the\",\"a\",\"a\",\"dog\",\"a\",\"ran\",\"a\",\"sat\",\"fast\",\"the\",\"fast\",\"slow\",\"ran\",\"fast\",\"a\",\"ran\",\"sat\",\"slow\",\"sat\",\"a\",\"ran\",\"ran\"],\"queries\":[\"dog\",\"a\",\"dog\",\"ran\"]}",
+  "expectedOutput": "[\"ran\",\"ran\",\"ran\",\"a\"]"
+ },
+ {
+  "input": "{\"tokens\":[\"sat\",\"ran\",\"fast\",\"ran\",\"sat\",\"sat\",\"a\",\"dog\",\"sat\",\"cat\",\"cat\",\"slow\",\"fast\",\"sat\",\"sat\",\"ran\",\"a\",\"dog\",\"ran\",\"sat\",\"the\",\"cat\",\"slow\",\"a\",\"dog\",\"dog\",\"slow\",\"sat\",\"ran\",\"dog\",\"dog\",\"ran\",\"fast\",\"cat\",\"dog\",\"the\",\"cat\",\"slow\",\"ran\",\"the\",\"a\",\"dog\",\"ran\"],\"queries\":[\"zzz\",\"dog\",\"sat\",\"zzz\"]}",
+  "expectedOutput": "[\"dog\",\"ran\",\"ran\",\"dog\"]"
+ },
+ {
+  "input": "{\"tokens\":[\"sat\",\"the\",\"cat\",\"dog\",\"ran\",\"fast\",\"a\",\"fast\",\"cat\",\"cat\",\"the\"],\"queries\":[\"slow\",\"cat\",\"the\",\"ran\"]}",
+  "expectedOutput": "[\"cat\",\"cat\",\"cat\",\"fast\"]"
+ },
+ {
+  "input": "{\"tokens\":[\"a\",\"dog\",\"fast\",\"the\",\"the\",\"slow\",\"slow\",\"cat\",\"sat\",\"a\",\"fast\",\"fast\",\"a\",\"the\",\"dog\",\"the\",\"slow\",\"cat\",\"the\",\"the\",\"the\",\"cat\",\"sat\",\"cat\",\"fast\"],\"queries\":[\"a\",\"slow\",\"zzz\",\"ran\"]}",
+  "expectedOutput": "[\"dog\",\"cat\",\"the\",\"the\"]"
+ },
+ {
+  "input": "{\"tokens\":[\"a\",\"fast\",\"dog\",\"cat\",\"dog\",\"dog\",\"a\",\"the\",\"ran\",\"dog\",\"slow\",\"fast\",\"dog\",\"fast\",\"a\",\"slow\",\"the\",\"ran\",\"dog\",\"slow\",\"cat\",\"fast\",\"slow\"],\"queries\":[\"fast\",\"dog\",\"fast\",\"dog\"]}",
+  "expectedOutput": "[\"dog\",\"slow\",\"dog\",\"slow\"]"
+ },
+ {
+  "input": "{\"tokens\":[\"ran\",\"sat\",\"fast\",\"sat\",\"sat\",\"the\",\"slow\",\"fast\",\"a\",\"cat\",\"fast\",\"dog\",\"cat\",\"a\",\"ran\",\"fast\",\"fast\",\"sat\",\"dog\",\"the\",\"slow\",\"the\",\"cat\",\"ran\",\"dog\",\"a\",\"slow\",\"sat\",\"cat\",\"ran\",\"slow\",\"the\",\"fast\",\"the\",\"sat\",\"a\",\"a\"],\"queries\":[\"cat\",\"a\",\"zzz\",\"sat\"]}",
+  "expectedOutput": "[\"ran\",\"a\",\"fast\",\"a\"]"
+ },
+ {
+  "input": "{\"tokens\":[\"slow\",\"cat\",\"the\",\"cat\",\"slow\",\"slow\",\"the\",\"cat\",\"slow\",\"a\",\"the\",\"the\",\"cat\",\"dog\"],\"queries\":[\"slow\",\"ran\",\"slow\",\"sat\"]}",
+  "expectedOutput": "[\"a\",\"cat\",\"a\",\"cat\"]"
+ }
+]

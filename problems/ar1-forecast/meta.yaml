@@ -1,0 +1,13 @@
+title: AR(1) Fit and Forecast
+difficulty: Hard
+category: Supervised Learning
+tags: [time-series, forecasting, statistics]
+time_limit: 3
+memory_limit: 128000
+editorial_summary: Lag-1 moment ratio for phi, mean-consistency for c, then iterate the recurrence.
+editorial_approach: Multi-step AR(1) forecasts decay geometrically toward the unconditional mean c/(1-phi) - visible in the example as the forecasts bend away from the linear trend the eye expects.
+time_complexity: O(n + h)
+space_complexity: O(1)
+pitfalls:
+  - Both sums use the FULL-series mean
+  - Forecast recursion feeds on itself, not on data

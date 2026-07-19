@@ -1,0 +1,13 @@
+title: Reservoir Sampling
+difficulty: Medium
+category: Data Preprocessing
+tags: [sampling, streaming, random]
+time_limit: 3
+memory_limit: 128000
+editorial_summary: Keep first k; replace with probability k/(i+1) via one randrange per item.
+editorial_approach: The magic is that every item ends up in the sample with probability exactly k/n without knowing n in advance - the proof is a neat induction worth working through once.
+time_complexity: O(n)
+space_complexity: O(k)
+pitfalls:
+  - Drawing randrange(i) instead of randrange(i+1)
+  - Extra RNG calls change everything downstream

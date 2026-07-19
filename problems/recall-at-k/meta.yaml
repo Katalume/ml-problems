@@ -1,0 +1,13 @@
+title: Recall at K
+difficulty: Medium
+category: Model Evaluation
+tags: [ranking, recommender-systems, metrics]
+time_limit: 3
+memory_limit: 128000
+editorial_summary: Set intersection over the relevant count, averaged.
+editorial_approach: Precision@K divides by K, recall@K by |relevant| - reporting both exposes the coverage/purity trade every top-K list makes.
+time_complexity: O(total K)
+space_complexity: O(R)
+pitfalls:
+  - Dividing by K (that is precision)
+  - Empty relevant sets contribute 0 but stay in the mean

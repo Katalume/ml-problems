@@ -1,0 +1,13 @@
+title: Midpoint Oversampling of the Minority Class
+difficulty: Medium
+category: Data Preprocessing
+tags: [imbalanced-data, sampling]
+time_limit: 3
+memory_limit: 128000
+editorial_summary: Nearest minority neighbour per minority point, then the midpoint.
+editorial_approach: Real SMOTE picks a random point along the segment; fixing it at the midpoint keeps the exercise deterministic while preserving the geometric insight - synthetic points live inside the minority manifold, not on top of existing samples.
+time_complexity: O(m^2 d)
+space_complexity: O(m d)
+pitfalls:
+  - Including the point itself as its own neighbour
+  - Nearest over ALL points instead of minority only

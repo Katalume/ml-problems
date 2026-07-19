@@ -1,0 +1,13 @@
+title: Backpropagation Through a Two-Layer Network
+difficulty: Hard
+category: Supervised Learning
+tags: [neural-networks, backpropagation, deep-learning]
+time_limit: 3
+memory_limit: 128000
+editorial_summary: Chain rule applied layer by layer, averaged over the batch.
+editorial_approach: The sigmoid derivative reuses the forward activation - h(1-h) - which is why frameworks cache activations. Verifying one of these gradients against a central difference is the classic sanity ritual.
+time_complexity: O(n h d)
+space_complexity: O(h d)
+pitfalls:
+  - dz1 uses h*(1-h) of the FORWARD h
+  - Average over the batch, not sum

@@ -1,0 +1,13 @@
+title: 1-D Kalman Filter
+difficulty: Hard
+category: Supervised Learning
+tags: [kalman-filter, time-series, probability]
+time_limit: 3
+memory_limit: 128000
+editorial_summary: Alternate predict (inflate variance) and update (blend by the Kalman gain).
+editorial_approach: The gain K is exactly the fraction of trust given to the new measurement: high measurement noise pushes K toward 0 (trust the model), high process noise toward 1 (trust the data). Watching P shrink toward steady state is the whole point.
+time_complexity: O(n)
+space_complexity: O(1)
+pitfalls:
+  - Update variance is (1-K)P, not P-K
+  - Predict BEFORE every update, including the first

@@ -1,0 +1,13 @@
+title: Softmax Regression by Gradient Descent
+difficulty: Medium
+category: Supervised Learning
+tags: [classification, optimization, softmax]
+time_limit: 5
+memory_limit: 128000
+editorial_summary: Cross-entropy gradient is probabilities minus one-hot targets.
+editorial_approach: That (p - onehot) form is the single most reused gradient in deep learning - the output layer of every classifier network computes exactly this. Stable softmax and first-argmax ties keep the run reproducible.
+time_complexity: O(epochs n k d)
+space_complexity: O(k d)
+pitfalls:
+  - Softmax overflow without max subtraction
+  - Ties in argmax -> smallest class (strict >)

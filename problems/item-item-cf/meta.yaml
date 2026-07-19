@@ -1,0 +1,13 @@
+title: Item-Item Collaborative Filtering
+difficulty: Hard
+category: Supervised Learning
+tags: [recommender-systems, similarity]
+time_limit: 6
+memory_limit: 128000
+editorial_summary: Co-rated cosine similarity matrix, then a weighted vote among the user's own ratings.
+editorial_approach: Item-item beat user-user at Amazon because item neighbourhoods are stable and cacheable while user tastes drift. The layered fallback chain mirrors what production recommenders do for cold items.
+time_complexity: O(m^2 n + q m log m)
+space_complexity: O(m^2)
+pitfalls:
+  - Similarity only over CO-rated users
+  - Fallback order: item mean -> user mean -> 3.0

@@ -1,0 +1,13 @@
+title: Tomek Link Detection
+difficulty: Medium
+category: Data Preprocessing
+tags: [imbalanced-data, cleaning, knn]
+time_limit: 3
+memory_limit: 128000
+editorial_summary: Nearest-neighbour array once, then a mutuality-and-label check.
+editorial_approach: Undersampling pipelines delete the majority member of each link to sharpen the class boundary; finding the links is the whole trick, and the mutuality condition is what students most often miss.
+time_complexity: O(n^2 d)
+space_complexity: O(n)
+pitfalls:
+  - One-directional nearest is NOT a link - must be mutual
+  - Tie rule affects which neighbour is 'nearest'

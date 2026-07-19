@@ -1,0 +1,13 @@
+title: 1-D Convolution (Valid Mode)
+difficulty: Medium
+category: Supervised Learning
+tags: [neural-networks, cnn, signal-processing]
+time_limit: 3
+memory_limit: 128000
+editorial_summary: Sliding dot product with stride, plus bias.
+editorial_approach: The example kernel [1, 0, -1] is a discrete edge detector - its outputs are (x[i] - x[i+2]), a difference operator. Convolution layers just learn thousands of these little detectors.
+time_complexity: O((n-k)/s * k)
+space_complexity: O(n)
+pitfalls:
+  - Valid mode: floor((n-k)/s)+1 outputs, no padding
+  - Frameworks do NOT flip the kernel (cross-correlation)

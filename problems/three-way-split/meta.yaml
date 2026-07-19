@@ -1,0 +1,13 @@
+title: Train/Validation/Test Split
+difficulty: Easy
+category: Data Preprocessing
+tags: [preprocessing, evaluation]
+time_limit: 3
+memory_limit: 128000
+editorial_summary: Two floors with min-1 clamps, then three slices of range(n).
+editorial_approach: Tail-based deterministic splitting keeps the contract reproducible; the val block sits between train and test exactly like a chronological holdout would.
+time_complexity: O(n)
+space_complexity: O(n)
+pitfalls:
+  - Applying ratios to the remainder instead of n
+  - Forgetting the max(1, ...) clamps

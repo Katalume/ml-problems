@@ -1,0 +1,36 @@
+[
+ {
+  "input": "{\"text\":\"Banana!\",\"n\":2}",
+  "expectedOutput": "{\"ba\":1,\"an\":2,\"na\":2}",
+  "isPublic": true
+ },
+ {
+  "input": "{\"text\":\"ML-rocks 2026\",\"n\":1}",
+  "expectedOutput": "{\"m\":1,\"l\":1,\"r\":1,\"o\":1,\"c\":1,\"k\":1,\"s\":1,\"2\":2,\"0\":1,\"6\":1}",
+  "isPublic": true
+ },
+ {
+  "input": "{\"text\":\"data science! ML-rocks 2026 apple mango\",\"n\":2}",
+  "expectedOutput": "{\"da\":1,\"at\":1,\"ta\":1,\"as\":1,\"sc\":1,\"ci\":1,\"ie\":1,\"en\":1,\"nc\":1,\"ce\":1,\"em\":2,\"ml\":1,\"lr\":1,\"ro\":1,\"oc\":1,\"ck\":1,\"ks\":1,\"s2\":1,\"20\":1,\"02\":1,\"26\":1,\"6a\":1,\"ap\":1,\"pp\":1,\"pl\":1,\"le\":1,\"ma\":1,\"an\":1,\"ng\":1,\"go\":1}"
+ },
+ {
+  "input": "{\"text\":\"data science!\",\"n\":2}",
+  "expectedOutput": "{\"da\":1,\"at\":1,\"ta\":1,\"as\":1,\"sc\":1,\"ci\":1,\"ie\":1,\"en\":1,\"nc\":1,\"ce\":1}"
+ },
+ {
+  "input": "{\"text\":\"data science!\",\"n\":3}",
+  "expectedOutput": "{\"dat\":1,\"ata\":1,\"tas\":1,\"asc\":1,\"sci\":1,\"cie\":1,\"ien\":1,\"enc\":1,\"nce\":1}"
+ },
+ {
+  "input": "{\"text\":\"banana\",\"n\":1}",
+  "expectedOutput": "{\"b\":1,\"a\":3,\"n\":2}"
+ },
+ {
+  "input": "{\"text\":\"banana apple mango\",\"n\":1}",
+  "expectedOutput": "{\"b\":1,\"a\":5,\"n\":3,\"p\":2,\"l\":1,\"e\":1,\"m\":1,\"g\":1,\"o\":1}"
+ },
+ {
+  "input": "{\"text\":\"apple mango banana\",\"n\":3}",
+  "expectedOutput": "{\"app\":1,\"ppl\":1,\"ple\":1,\"lem\":1,\"ema\":1,\"man\":1,\"ang\":1,\"ngo\":1,\"gob\":1,\"oba\":1,\"ban\":1,\"ana\":2,\"nan\":1}"
+ }
+]

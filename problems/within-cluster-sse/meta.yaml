@@ -1,0 +1,13 @@
+title: Within-Cluster Sum of Squares
+difficulty: Medium
+category: Unsupervised Learning
+tags: [clustering, kmeans, evaluation]
+time_limit: 3
+memory_limit: 128000
+editorial_summary: Nearest-centroid squared distances summed, per candidate.
+editorial_approach: SSE always falls as k grows - the elbow is where the marginal drop collapses. Computing it exactly (squared distances, not distances) is the detail this exercise checks.
+time_complexity: O(candidates n k d)
+space_complexity: O(1)
+pitfalls:
+  - Summing distances instead of squared distances
+  - Using the wrong candidate's centroids

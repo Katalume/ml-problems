@@ -1,0 +1,13 @@
+title: Mean Average Precision at K
+difficulty: Medium
+category: Model Evaluation
+tags: [ranking, recommender-systems, metrics]
+time_limit: 3
+memory_limit: 128000
+editorial_summary: Sum precision at each hit position, normalize by min(K, |relevant|), average users.
+editorial_approach: Unlike precision@K, MAP@K cares about ORDER: the same two hits score higher at positions 1-2 than at positions 9-10. The min(K, R) denominator keeps users with few relevant items from being unfairly capped.
+time_complexity: O(total K)
+space_complexity: O(R)
+pitfalls:
+  - Normalizing by K instead of min(K, |relevant|)
+  - Positions are 1-based

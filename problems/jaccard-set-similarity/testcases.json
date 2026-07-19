@@ -1,0 +1,36 @@
+[
+ {
+  "input": "{\"a\":[\"ml\",\"ai\",\"data\"],\"b\":[\"ai\",\"data\",\"code\"]}",
+  "expectedOutput": "0.5",
+  "isPublic": true
+ },
+ {
+  "input": "{\"a\":[],\"b\":[\"iota\",\"alpha\",\"eps\",\"eta\",\"alpha\",\"gamma\",\"iota\"]}",
+  "expectedOutput": "0.0",
+  "isPublic": true
+ },
+ {
+  "input": "{\"a\":[\"eps\",\"beta\",\"delta\",\"alpha\"],\"b\":[\"eps\",\"iota\",\"eps\",\"gamma\",\"alpha\",\"eta\"]}",
+  "expectedOutput": "0.2857"
+ },
+ {
+  "input": "{\"a\":[],\"b\":[\"eps\",\"gamma\",\"eta\",\"zeta\",\"gamma\"]}",
+  "expectedOutput": "0.0"
+ },
+ {
+  "input": "{\"a\":[\"iota\",\"delta\"],\"b\":[\"eta\",\"beta\",\"theta\"]}",
+  "expectedOutput": "0.0"
+ },
+ {
+  "input": "{\"a\":[],\"b\":[\"eps\",\"beta\",\"beta\",\"gamma\",\"alpha\",\"gamma\",\"alpha\"]}",
+  "expectedOutput": "0.0"
+ },
+ {
+  "input": "{\"a\":[\"eps\"],\"b\":[\"delta\",\"theta\",\"kappa\",\"zeta\",\"eta\",\"eta\"]}",
+  "expectedOutput": "0.0"
+ },
+ {
+  "input": "{\"a\":[],\"b\":[\"delta\",\"delta\",\"alpha\",\"iota\",\"eps\",\"eta\"]}",
+  "expectedOutput": "0.0"
+ }
+]

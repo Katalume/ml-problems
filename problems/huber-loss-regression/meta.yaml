@@ -1,0 +1,13 @@
+title: Huber Regression by Gradient Descent
+difficulty: Medium
+category: Supervised Learning
+tags: [regression, optimization, outliers]
+time_limit: 3
+memory_limit: 128000
+editorial_summary: Piecewise gradient: quadratic inside delta, linear outside.
+editorial_approach: The example has y = 2x + 1 with one wild outlier (100): squared loss would drag the line toward it, Huber caps the outlier's pull at delta so the fit stays near the true line.
+time_complexity: O(epochs n)
+space_complexity: O(1)
+pitfalls:
+  - Missing the sign on the linear branch
+  - Updating w before computing db
