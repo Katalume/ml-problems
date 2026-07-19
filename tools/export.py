@@ -81,7 +81,8 @@ def main():
     bundle = {"problems": [build_problem(f) for f in folders], "archiveMissing": True}
     out = ROOT / "build" / "problems.json"
     out.parent.mkdir(exist_ok=True)
-    out.write_text(json.dumps(bundle, indent=1), encoding="utf-8")
+    # Compact separators: the bundle crosses the wire, whitespace is pure bloat.
+    out.write_text(json.dumps(bundle, separators=(",", ":")), encoding="utf-8")
     total_cases = sum(len(p["testcases"]) for p in bundle["problems"])
     print(f"wrote {out.relative_to(ROOT)}: {len(bundle['problems'])} problems, {total_cases} testcases")
     return 0
